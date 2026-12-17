@@ -25,7 +25,7 @@ LAMB-E is a research construction for dealerless Falcon-type NTRU trapdoor sampl
 
 ## Scope
 
-This is an AI-assisted research preprint, not an externally peer-reviewed publication. The manuscript records the contributions and formalization boundaries. The complete protocol refinement, analytic acceptance argument and quantum-observer argument have not been fully formalized in Lean. The construction is not a real-network MPC implementation, a signing protocol, or a production-ready key-generation system. The acceptance and sharper interaction results depend on the premises stated in the paper.
+This preprint has not undergone external peer review. The manuscript records the use of language models, their contributions, and the formalization boundaries. The complete protocol refinement, analytic acceptance argument and quantum-observer argument have not been fully formalized in Lean. The construction is not a real-network MPC implementation, a signing protocol, or a production-ready key-generation system. The acceptance and sharper interaction results depend on the premises stated in the paper.
 
 The reference implementation is for synthetic research inputs only. Do not use it with production keys or wallets.
 
