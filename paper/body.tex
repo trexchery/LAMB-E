@@ -1,0 +1,1189 @@
+
+% Typst line 67
+\section{The question}
+
+Can parties generate a public ratio \(h=\frac{g}{f}\bmod q\) and private access to a short basis satisfying \(fG- gF=q\) without a dealer? For example, the threshold signing protocol of Garg et al. [1] permits a generic private evaluation of key generation. At the other extreme, the dedicated NTRU protocol of Hough et al. [2] distributes a decryption key constructed from a product of public ratios. Here the required output includes a \textbf{canonical} completion of the very pair drawn from a fixed proposal, and every failed attempt may leave a public record.
+
+Our approach is to expose the expensive search for a Bézout relation. We sample a point in output coordinates, pull it back through an adjoint matrix and round. One coordinate determines the public information. The other lies along the kernel of the equation and hides the rounding error. The key question is whether seeing a sequence of such openings, including censored draws and incomplete releases, lets a party select a key in a way that an ideal generator cannot reproduce.
+
+The distinction between two kinds of failure is essential. Failure of a mathematical predicate defines the desired key law. Failure of the public search on an otherwise valid input can bias that law. Recovery removes this second source of selection by retaining the same proposal.
+
+% Typst line 75
+\subsection{Main result}
+
+Write \(\mu\) for the distribution of the two secret polynomials in §2 conditioned on the five tests, together with their unique completion and public ratio. A \textbf{reservation} is an irrevocable permission for one proposal to enter the masked computation. The ideal service in §3 spends a reservation even if the adversary stops before delivery. On a sampled reservation it draws a fresh key from \(\mu\) and allows the adversary to see the ratio before deciding whether to let the parties receive it.
+
+% Typst line 78
+\begin{PaperResult}{res:main-theorem}{Main theorem. Generation with a bounded disclosure policy}
+Take \(n=512\), \(q=12289\), \(N\ge 2\) parties, the strict profile of Appendix C and the exact public solver of Appendix A. Allow 64 early failures per session as in §3. The two protocols return failure or a public ratio and private handles to a basis of its NTRU lattice.
+
+In the arithmetic hybrid, for every static coalition of at most \(N- 1\) parties there is a straight-line simulator. The gap for any event in the interaction, including aborted attempts, is bounded as follows. The limits are 64 interleaved sessions and 16 grants \textbf{in total}. The honest columns concern one uninterrupted session with fresh counters.
+
+% Typst line 82
+\begin{PaperTable}{@{}P{0.24000000}P{0.23000000}P{0.21000000}P{0.32000000}@{}}{4}
+\toprule
+\textbf{Protocol} & \textbf{Interaction gap} & \textbf{Delivery} & \textbf{Key law on delivery} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Protocol} & \textbf{Interaction gap} & \textbf{Delivery} & \textbf{Key law on delivery} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+T2, discard & \(<2^{- 141.35}\) & \(>0.9859745\) & Relative error \(<2^{- 171}\) in either direction \\
+T2, recovery & \(<2^{- 141.36}\) & \(>0.9869438\) & Exactly \(\mu\) \\
+\end{PaperTable}
+
+Observers may keep quantum state independent of the fresh tapes and use a classical interface. Both gaps use \(p_{E}>0.08739\) for the first three tests (Appendix AA). Without any rate estimate both are below \(2^{- 140.47}\) by \hyperref[res:theorem-36]{Theorem 36}. Delivery uses separate counters and Appendices AA and AG–AN, including the numerical assumptions of AL. Neither key-law assertion needs a rate estimate.
+\end{PaperResult}
+
+\emph{Proof from the component results.} Section 2 identifies the lattice kernel. \hyperref[res:theorem-1]{Theorems 1}–\hyperref[res:theorem-2]{2} give the residue formula and correction. \hyperref[res:theorem-3]{Theorem 3} simulates discard. By \hyperref[res:theorem-18]{Theorem 18} every honest good grant with recovery succeeds. \hyperref[res:theorem-46]{Theorem 46} uses \hyperref[res:theorem-43]{Theorem 43} to price both simulations. \hyperref[res:theorem-48]{Theorem 48} bounds discard bias. \hyperref[res:theorem-57]{Theorem 57} counts good proposals and \hyperref[res:corollary-60]{Corollary 60} applies the two counters. \(\square\)
+
+\textbf{What does relative error mean?} Write \(\nu\) for the conditional law on honest delivery. Both laws have the same support. For discard the table bounds \(\operatorname*{max}\left(\frac{\nu \left(k\right)}{\mu \left(k\right)},\frac{\mu \left(k\right)}{\nu \left(k\right)}\right)- 1\) at every key \(k\) in it. Recovery gives equality of the complete key laws, hence also of their public marginals. In either protocol a mathematical rejection consumes work and can leave public information.
+
+\textbf{What does the simulator need?} It reproduces failures and partial releases using §3’s reservation and reveal interface. A malicious party can filter on the ratio. The ideal world permits the same choice, so the honest columns cannot describe the result of such a filter. Section 14 gives an example.
+
+\textbf{What is private?} The public solver sees only masked inputs. Under honest recovery the probability of invoking the private completion is below \(\left(1+2^{- 31}\right)2^{- 68}\) per grant (\hyperref[res:corollary-50]{Corollary 50}). Appendix AE reduces the online correlations to authenticated prime-field triples, given shared authentication keys, agreed communication, irreversible controllers and serial checks. The worst-case circuit is large. We prove neither a speedup over a matched private solver nor security of a signing protocol.
+
+\PreprintContents
+
+\IndexHeading{Notation and reading paths}{notation}
+
+The notation below is for the protocol and its proof. The analytic appendices define their variables locally. In particular, from Appendix AA onwards \(H\) can denote the set that passes four tests. In the range proof \(G\) without an argument can denote a geometric mean.
+
+% Typst line 106
+\begin{PaperTable}{@{}P{0.22000000}P{0.78000000}@{}}{2}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\(n,\allowbreak{}q,\allowbreak{}R\) & Degree 512, modulus 12,\allowbreak{}289 and integer negacyclic ring. The arithmetic service uses a separate field of order \(P\). \\
+\(\operatorname{N}\left(a\right),\allowbreak{}\operatorname{sp}\left(a\right)\) & Product of embeddings and maximum embedding magnitude. The other norms apply to coefficients. \\
+\(D,\allowbreak{}E,\allowbreak{}H\) & Gram polynomial, scaled reciprocal and positive square root of the Gram norm in the correction. The scalar certificate uses \(D_{s},\allowbreak{}E_{s}\). \\
+\(\mu ,\allowbreak{}\nu\) & Full mathematical parent law and honest finite key law conditional on delivery. \\
+\(p_{g},\allowbreak{}p\left(k\right),\allowbreak{}p_{0}\) & Good proposal mass, late success at a fixed good key, and late success with uniform censored masks. \\
+\(J,\allowbreak{}U\) & Exact rounding with idealised lifts, and the additional replacement by uniform censored masks, on good proposals only. \\
+\(d_{r},\allowbreak{}d_{s},\allowbreak{}\varepsilon _{r},\allowbreak{}\varepsilon _{s}\) & Rounding and residue errors for ring and scalar observations. \\
+\(M,\allowbreak{}N\) & Session count in the security bounds and number of participating parties. Matrix symbols in §4 are local. \\
+\end{PaperTable}
+
+% Typst line 117
+\subsection*{Which results depend on the numerical proof?}
+
+\textbf{Security.} For any admissible solver \hyperref[res:theorem-36]{Theorem 36} gives a gap below \(2^{- 140.10}\) without a rate estimate, and below \(2^{- 140.47}\) for the exact solver. The sharper prices of Appendix AB use the integer and rational certificate for \(p_{E}>0.08739\) in AA. They do not use the range analysis. Recovery is exact by Appendix K. Appendix AC bounds discard bias at a fixed good input.
+
+\textbf{Acceptance.} Appendix AA gives the four-test interval. Appendix AG states the five-test result, reduces it to an estimate on Gaussian samples, and derives the consequences. The derivation of that estimate in Appendices AH–AN uses exact integer computations and enclosures of real integrals. In this argument the discrete law is never replaced by a continuous limit. The frozen sample in Appendices M and AO serves a separate statistical test. Neither that sample nor its random-source hypothesis enters the deterministic acceptance bounds.
+
+\textbf{Applications.} The entropy bound concerns the specified ratio law. It implies a statistical separation from every law with a sufficiently small support. Neither that bound nor a bound on the simulation error establishes the cost of any particular computational search. Appendix I states precisely which base distributions and interfaces are needed for reductions.
+
+% Typst line 124
+\subsection*{Where to find the proofs}
+
+% Typst line 125
+\begin{PaperTable}{@{}P{0.38000000}P{0.62000000}@{}}{2}
+\toprule
+\textbf{Question} & \textbf{Reading path} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Question} & \textbf{Reading path} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+What is the base guarantee? & §§2–8 and Appendices A–C. Appendix F handles a different reservation policy. \\
+Where do the sharper constants enter? & Appendices W and AB for the interaction, E and AC for the honest law. Appendix K gives recovery. \\
+Which online resources suffice? & §§9–10, Appendix G for the original correlation model, AD–AE for serial checking with field triples. \\
+How often is a key available? & Appendix AA for the first four tests, AG for the five-test bound and its consequences, AH–AN for its proof. \\
+What else follows about the law? & Appendices H, J, P, Y and AG on support and entropy. Appendices D, X and Z on observable dependence. \\
+\end{PaperTable}
+
+% Typst line 133
+\section{What distribution should a dealer sample?}
+
+Write \(n=512\), \(q=12289\), \(R=\mathbb{Z} \left[X\right]/\left(X^{n}+1\right)\) and \(K=\mathbb{Q} \left[X\right]/\left(X^{n}+1\right)\). The involution \(a^{\ast }\) substitutes \(X^{- 1}\). Here \(X^{n}+1\) is irreducible by Eisenstein at 2 after translating by 1. Write \(\operatorname{N}\left(a\right)\) for the product of the complex embeddings and \(\operatorname{sp}\left(a\right)\) for their maximum absolute value. Multiplication in the coefficient basis is negacyclic convolution. Fourier inversion and Parseval give
+
+% Typst line 135
+\PaperDisplay{\left\Vert a\right\Vert _{\infty }\le \operatorname{sp}\left(a\right)\le \left\Vert a\right\Vert _{1},\quad \sum _{z}\left|a\left(z\right)\right|^{2}=n\left\Vert a\right\Vert _{2}^{2},}
+
+where \(z\) runs over the complex roots. Norms of nonzero ring elements are positive integers. Modulo \(q\) the polynomial splits into distinct linear factors since \(2n\) divides \(q- 1\).
+
+% Typst line 138
+\subsection{Proposal and predicates}
+
+For magnitudes \(0,\allowbreak{}\ldots ,\allowbreak{}17\) take the following weights, divided by 65,\allowbreak{}536, for \textbf{each signed integer} (count zero once).
+
+\begin{center}6450, 6257, 5712, 4905, 3963, 3014, 2157, 1452, 919, \newline{}
+  549, 307, 162, 81, 37, 17, 7, 3, 1.\end{center}
+
+Sample \(f,\allowbreak{}g\) independently from the product law conditioned separately on odd coefficient sum. Each parity has mass one half by addition. Thus the first \(n- 1\) coefficients can be sampled independently and the last from the required parity class. The coefficient law uses 16 uniform bits by table lookup. In the parity class the denominator is 32,\allowbreak{}768. Put \(D=ff^{\ast }+gg^{\ast }\) and \(c\left(F,G\right)=\frac{Ff^{\ast }+Gg^{\ast }}{D}\). Define \(\mu\) as this proposal conditioned on all the following tests, augmented with the canonical completion and public key.
+
+% Typst line 146
+\begin{PaperTable}{@{}P{0.23000000}P{0.77000000}@{}}{2}
+\toprule
+\textbf{Test} & \textbf{Condition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test} & \textbf{Condition} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Invertibility & \(f\) is a unit modulo \(q\). \\
+Shortness & \(\left\Vert f\right\Vert _{2}^{2}+\left\Vert g\right\Vert _{2}^{2}\le 16822\). \\
+Orthogonal norm & \(q^{2}\left[X^{0}\right]D^{- 1}<\frac{72107278641426}{2^{32}}\). \\
+Resultants & \(\operatorname{gcd}\left(\operatorname{N}\left(f\right),\operatorname{N}\left(g\right)\right)=1\). \\
+Range & All coefficients of the canonical \(F,\allowbreak{}G\) lie in \(\left[- 127,127\right]\). \\
+\end{PaperTable}
+
+Here \(\left[X^{0}\right]\) extracts the constant coefficient in the reduced representative. Coprime resultants imply \(fR+gR=R\) because \(\operatorname{N}\left(f\right)\in fR\) by the integral adjugate of multiplication, and likewise for \(g\). Pick \(u,\allowbreak{}v\) with \(fu+gv=1\). Then \(\left(- qv,qu\right)\) solves the equation. All solutions differ by \(k\left(f,g\right)\), as the kernel calculation in §4 shows. This translation adds \(k\) to \(c\). Hence exactly one solution has every coefficient of \(c\) in \(\left[- \frac{1}{2},\frac{1}{2}\right)\). This defines canonical even at a tie. The public key is \(h=\frac{g}{f}\) modulo \(q\).
+
+The two basis rows \(\left(g,- f\right),\allowbreak{}\left(G,- F\right)\) generate the kernel of \(\left(a,b\right)\mapsto a+bh\bmod q\). They lie in it by the equation and have index \(q^{n}\) by their determinant, equal to the index of this surjective map’s kernel. This is an algebraic trapdoor statement. It provides no signing-security reduction.
+
+\textbf{A probability on keys.} Let \(T\) denote the two-polynomial proposal, \(A\) the intersection of the five tests and \(p_{g}=T\left(A\right)\). A full key \(k\) records the ordered pair \(\left(f,g\right)\), its canonical \(\left(F,G\right)\) and \(h\). Thus on the support
+
+% Typst line 158
+\PaperDisplay{\mu \left(k\right)=\frac{T\left(f,g\right)}{p_{g}},\quad \mu _{h\left(h_{0}\right)}=\sum _{k:h\left(k\right)=h_{0}}\mu \left(k\right).}
+
+Section 12 supplies an accepted witness, so division by \(p_{g}\) is legitimate even without the quantitative estimate. The first formula never divides by the number of completions. The second sums the weights of \textbf{all} inputs above a ratio. The bound on their number in Appendix H uses an inequality for the mean modulus of a ring element. It requires no algorithm for finding a preimage of a given ratio.
+
+% Typst line 162
+\section{The experiment and the generator}
+
+% Typst line 163
+\subsection{Private computation and scheduling}
+
+There are \(N\ge 2\) participants. Any fixed proper subset may be malicious. The ideal arithmetic service stores secret handles in isolated session namespaces, supplies independent secret randomness and evaluates the specified commands correctly. The common program fixes every command and its inputs. Corrupt parties can stop a session, observe public outputs and schedule permitted messages. They cannot replace inputs, query private handles, fork a session, or observe secret-dependent timing. An opening is visible to the adversary before delivery. A stop erases undelivered handles. Work on delivered handles uses the same service in both experiments. Observers may keep quantum state independent of the fresh tapes and use a classical interface.
+
+One enrolment admits at most 64 sessions. A session ends after 64 early failures, an abort, a refused reservation or success. Every candidate passing the early tests needs a distinct atomic durable reservation before its first late test. There are 16 in total, including failures and aborts. A refusal ends that session. Delivery, stopping and counter updates are irrevocable. One pending candidate per session suffices. Concurrent sessions share only the counters and public parameters.
+
+\textbf{Ideal generation.} The simulator describes early failures, requests either a failed or a sampled reservation, and can stop at the same public boundaries. A granted reservation is consumed immediately. On a sampled reservation the functionality draws an independent key from \(\mu\) in private. Only at reveal is \(h\) released to the adversary. It may stop or allow delivery of \(h\) and private access to the matching key. Failed reservations allow another attempt. A sampled reservation bars \textbf{every} later reservation in that session. On reaching the failure limit without a sample, a session reports honest exhaustion with no further grant. Delivery ends the session and leaves the enrolment open. A joint start under a fresh name is required to open another session. All honest parties agree on these outcomes. No fairness is promised.
+
+% Typst line 170
+\subsection{One attempt}
+
+\begin{enumerate}
+\item Draw \(f\). At each root of \(X^{n}+1\) modulo \(q\), let \(s\) be its integer evaluation using least nonnegative representatives of the powers. Draw \(r\) uniformly from \(1,\allowbreak{}\ldots ,\allowbreak{}q- 1\) and \(m\) uniformly below \(2^{175}\). Open \(y=rs+qm\). Reject if any residue is zero. Otherwise sample \(g\). Open only the shortness and orthogonal-norm bits in order, stopping on failure. These are the early tests.
+\item Compute the reciprocal of §5 and reserve. Use §4’s ring masks until a public pair passes §6. Stop this attempt on a ninth rejection or after 16 kept masks without a pair. Compute and correct the completion privately. Open the range test. On success run §7’s scalar certificate. Failure at either step spends the reservation.
+\item For each root let \(t\) evaluate \(g\) as above. Open \(z=\left(y^{- 1}\bmod q\right)rt+qm^{\prime }\) with fresh \(m^{\prime }\) uniform below \(2^{188}\) and the inverse represented in \(\left[1,q- 1\right]\). Interpolate the residues to get \(h\). Keep \(f,\allowbreak{}g,\allowbreak{}F,\allowbreak{}G\) secret. The inverse cancels the same blinder used before, so the residue is precisely \(\frac{g}{f}\).
+\end{enumerate}
+
+All threshold coins and the accept bits of fresh blinder rejection sampling are visible. No quotient sign, correction flag or secret-dependent count inside an arithmetic command is revealed. In the strict profile use the parity table and stop the blinder trials at 1,\allowbreak{}024 per attempt as in Appendix C. A shortage costs one early failure before any root is opened. The reference controller interleaves sessions at attempt boundaries. The proof also permits interruptions within messages.
+
+\textbf{Recovery in brief.} The rules above specify T2 with discard. In the recovery variant, a grant first triggers the scalar certificate, with a private binary gcd if unresolved. Only a coprime pair goes to the ring search. A second cap ensures a private completion if the public search does not finish. Both routes give the same canonical pair before the range bit is opened. Appendix K gives the exact order, caps and fallback tests. A late failure still consumes the grant.
+
+% Typst line 181
+\subsection{A public trace and its stopping rules}
+
+The table gives the discard order. Recovery moves S11 ahead of S5 and replaces the caps and fallback rules as specified in Appendix K. A stage label identifies a computation in the evaluator. All polynomial coefficients in a private computation remain behind handles except for the specified disclosures. Timing inside a command is excluded. The counter state and the position of any interruption are public.
+
+% Typst line 184
+\begin{PaperTable}{@{}P{0.18000000}P{0.41000000}P{0.41000000}@{}}{3}
+\toprule
+\textbf{Stage} & \textbf{Public information} & \textbf{Effect on the session} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stage} & \textbf{Public information} & \textbf{Effect on the session} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+S1–S2 & Blinder acceptance pattern and masked evaluations of \(f\). Their residues determine invertibility. & A nonunit costs one early failure. Draw \(g\) only after success. \\
+S3–S4 & Two predicate bits, stopping at the first failure. No reciprocal is opened. & A failed test costs one early failure. Otherwise request a grant. \\
+Reservation & Agreement on the grant or refusal and the global slot number. & Refusal ends the session. A grant is spent immediately. \\
+S5–S6 & Thresholds, keep bits, kept combinations and the public solver’s trace. & Stop at the first verified pair. If either cap ends the search, discard the attempt. \\
+S7–S8x & No opening, including at a tie. & Form the solution, reduce three times, then correct every coefficient. \\
+S9 & A single range bit. & Discard on failure. \\
+S11 & Thresholds, keep bits and kept integers. Their gcd is public. & Discard if seven rejections occur first, or if six kept values have gcd other than one. \\
+S12 & Lifted ratios in a fixed public order. A prefix may be released before an interruption. & Complete all releases and deliver, or abort. Erase any undelivered handles. \\
+\end{PaperTable}
+
+A discarded attempt after a grant starts afresh in the same session. It does not spend an early failure. Neither kind of failure resets a counter. An adversarial abort ends the session whatever the stage. For example, a session can lose its first grant on a failed certificate and its second on an abort after one ratio coordinate. Two slots have then been spent even though no key was delivered. Every later session in that enrolment shares the fourteen remaining slots, assuming no other grants.
+
+One can instead impose a cap of \textbf{64 total starts} per session, counting even late failures. A 64th unsuccessful attempt then produces honest exhaustion, barring any abort or refusal. This is a common stopping rule on prefixes of the first protocol. All upper bounds below hold for either convention. The distinction between the discarded computation and its recorded history is essential. The simulator must reproduce the failed certificate and partial release as well as any earlier openings. An ideal grant’s private type, failed or sampled, never appears as a message at reservation time.
+
+% Typst line 201
+\subsection{Interfaces of the two experiments}
+
+We give the transition rules used in §8. Fix the variant and the counter convention before the first start. A name identifies one session of this enrolment. Public state consists of used names, the grant count \(j\), and for each name its stage, counters, released record, cursor and terminal status. Initially there are no names and \(j=0\). Secret state, including unreleased buffer entries, is local to a name. There are no party-supplied arithmetic inputs. The external observer sees the public state and the deliveries to its coalition. The observer never sees the simulator’s private channel to the ideal generator.
+
+\textbf{Common controller.} A joint \textsc{Start} creates a fresh name with zeroed counters only if fewer than 64 have been used. Starting an attempt increments its start count. Only one can be live per name. At each boundary the scheduler may advance one live name, leave it pending or stop it. An advance performs just the next enabled transition. An opening fixes an ordered buffer and releases only the requested next prefix, recording the new cursor. No dependent step for this name is enabled until the buffer is drained. Public decisions and counter changes are atomic. An interrupted run can be observed at any prefix. Stopping terminates that name, erases its undelivered state and preserves its public record. A terminal name cannot be resumed. An out-of-order request has no effect.
+
+\textbf{Arithmetic experiment.} On a fresh attempt the arithmetic service draws private independent tapes. The enabled steps and the openings are those of §§3.2–3.3, with Appendix C’s sampler. The public program fixes the command lengths, branch order and deterministic solver. For recovery substitute the list in Appendix K. In particular, reserve before any late test. Run S11 first with its new caps, opened divisibility bits and final coprimality bit when needed. A pass enables S5–S6 and, on exhaustion, private completion. S9 then controls access to S12. No command exports a share. In either order the next early failure increments just the early count. A late failure has already spent its grant. Restart after a failure unless the selected limit requires exhaustion.
+
+\textbf{Ideal generator.} The simulator supplies the public record in order, including failed traces (§8). The generator sees no proposals. An early pass enables one reservation request per attempt.
+
+% Typst line 209
+\begin{PaperTable}{@{}P{0.23000000}P{0.77000000}@{}}{2}
+\toprule
+\textbf{Request} & \textbf{Transition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Request} & \textbf{Transition} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Early failure & Close this attempt before a grant. Apply the same counter update and exhaustion rule. \\
+Reserve\(\left(d\right)\) & If \(j=16\), publish refusal and terminate. Otherwise publish grant \(j+1\), increment \(j\) and store the private tag \(d\). For a sample, draw a private key \(K\) independently from \(\mu\). For a failure, store no key. \\
+Late failure & Enabled only for a failed grant. Close it without refund and apply the restart rule. \\
+Reveal & Enabled once for a sampled grant. Give only \(h\left(K\right)\) to the simulator, which forms the S12 buffer. This name can never retry after a sample. \\
+Deliver & After reveal and full release, publish \(h\left(K\right)\) and jointly issue matching private handles. Terminate the name. \\
+\end{PaperTable}
+
+The tag is never public. A stop is possible even after the final opening and before delivery. In particular a sample can be lost without a reveal. Successful handles persist for identical subsequent uses in both experiments. The simulator of §8 chooses the tag \textbf{before} learning any key and forwards decisions as they occur. The arithmetic service never receives the tag. Thus the scheduling powers in §8 include selection on a released ratio and exclude queries to any unreleased coordinate.
+
+% Typst line 219
+\section{What a masked combination reveals}
+
+Put \(I\left(W\right)=\left[- W,W\right)\cap \mathbb{Z}\), \(W_{1}=2^{26}\), \(W_{2}=2^{104}\), \(b=4151\), \(\beta =\left\Vert f\right\Vert _{1}+\left\Vert g\right\Vert _{1}\) and \(d=\left\Vert D\right\Vert _{1}\). Shortness gives \(\beta \le \sqrt{2n\cdot 16822}<b\) and \(d\le n\cdot 16822\). Define
+
+% Typst line 221
+\PaperDisplay{L=\begin{pmatrix}f & g\\- g^{\ast } & f^{\ast }\end{pmatrix},\quad M=L^{- 1}=D^{- 1}\begin{pmatrix}f^{\ast } & - g\\g^{\ast } & f\end{pmatrix}.}
+
+Draw \(w_{1}\) uniformly from \({I\left(W_{1}\right)}^{n}\). Independently draw \(u_{2},\allowbreak{}v_{2}\) uniformly from \({I\left(\frac{W_{2}}{2}\right)}^{n}\) and set \(w_{2}=u_{2}+v_{2}\). This is the \textbf{tent kernel} of the T2 protocol. Each coefficient has mass \(\frac{W_{2}- \left|j+1\right|}{W_{2}^{2}}\) at \(- W_{2}\le j\le W_{2}- 2\). The old outer bound holds. The sum is never reduced modulo \(W_{2}\).
+
+In the exact experiment put \(x=\left(r,\lambda \right)=\left\lfloor Mw+\tau \right\rfloor\) coefficientwise and \(\left(\gamma ,\omega \right)=Lx\). Thresholds are fresh independent uniform grid entries \(\frac{j}{2^{187}}\), \(0\le j<2^{187}\). Release \(\left[\gamma \in C\right]\) for \(C={I\left(W_{1}- b\right)}^{n}\), then \(\gamma\) only on a keep. The censored uniform comparison draws uniformly from \({I\left(W_{1}\right)}^{n}\) and releases the same predicate and value on a keep.
+
+% Typst line 226
+\begin{PaperResult}{res:theorem-1}{Theorem 1. A residue formula at fixed thresholds}
+Let \(fR+gR=R\) and assume the shortness test of §2. Allow any law of \(w_{2}\) independent of \(w_{1}\) and fix any \(\tau \in \left[0,1\right)^{2n}\) independently of the draws. Write \(G_{D}=\frac{R}{D}R\), \(V=\left|G_{D}\right|=\operatorname{N}\left(D\right)\) and \(p_{2}\left(j\right)=\operatorname{Pr}\left[w_{2}\bmod DR=j\right]\). Choose \(fu+gv=1\) and set \(\varphi =f^{\ast }v- g^{\ast }u\bmod DR\). For every \(c\in C\),
+
+% Typst line 227
+\PaperDisplay{\left(2W_{1}\right)^{n}\operatorname{Pr}\left[\gamma =c\mid \tau \right]=\sum _{e\in \mathcal{E}_{\tau }}p_{2}\left(e_{2}+\varphi c\right),}
+
+% Typst line 228
+\PaperDisplay{\mathcal{E}_{\tau }=\mathbb{Z} ^{2n}\cap L\left(\left[0,1\right)^{2n}- \tau \right),\quad \left|\mathcal{E}_{\tau }\right|=V.}
+
+The same holds for positive coprime integers in dimension one with trivial involution and any first margin \(b\ge \beta\).
+\end{PaperResult}
+
+\emph{Proof.} Under the embeddings the determinant of \(L\) is the product of the \(D\left(z\right)\). Multiplication by \(D\) has the same determinant. In particular the half-open cell contains one integer representative per class modulo \(L\mathbb{Z} ^{2n}\), even on its boundary. Explicitly, each integer \(w\) has the unique decomposition \(w=Lx+e\) obtained by taking the displayed floor. Thus there are \(V\) offsets. Every offset satisfies \(\left\Vert e_{1}\right\Vert _{\infty }<\beta\) since the input to \(L\) has all coefficients strictly between \(- 1\) and \(1\).
+
+% Typst line 233
+\subsection{From offsets to an observation}
+
+If \(fr+g\lambda =0\), put \(k=u\lambda - vr\). Then \(\left(r,\lambda \right)=k\left(- g,f\right)\). All solutions above \(c\) are therefore \(c\left(u,v\right)+k\left(- g,f\right)\), with second image coordinate \(\varphi c+Dk\). This also proves that \(\varphi\) is independent of the chosen solution modulo \(DR\).
+
+For a given \(e\) the necessary and sufficient conditions on the draw are
+
+% Typst line 237
+\PaperDisplay{w_{1}=c+e_{1},\quad w_{2}\in e_{2}+\varphi c+DR.}
+
+The first point is in the first box by the integral margin, including at its negative endpoint. The events for distinct offsets are disjoint by uniqueness of the floor. Independence and summation prove the formula. The scalar proof uses the same two rows over \(\mathbb{Z}\). \(\square\)
+
+If \(\left|Vp_{2}\left(j\right)- 1\right|\le \varepsilon\) throughout the quotient, the theorem gives the same relative bound at each kept value. These are \textbf{unconditional} point masses at the fixed threshold, before conditioning on keep. Put \(\pi =\left(1- \frac{b}{W_{1}}\right)^{n}\). The sum of absolute discrepancies over the kept points is at most \(\pi \varepsilon\). The single rejection symbol contributes at most as much. Thus the total variation of the observation is at most \(\pi \varepsilon\), and the relative error of a rejection is at most \(\pi \frac{\varepsilon }{1- \pi }\). No distributional bound on a non-generating pair is required.
+
+% Typst line 242
+\subsection{Why two halves suffice}
+
+For independent inputs with quotient laws \(p,\allowbreak{}p^{\prime }\) write \(z=Vp- 1\) and \(z^{\prime }=Vp^{\prime }- 1\). Their sums over the group vanish. Expanding convolution cancels all linear terms, giving
+
+% Typst line 244
+\PaperDisplay{V\left(p\ast p^{\prime }\right)\left(j\right)- 1=\frac{1}{V}\sum _{t\in G_{D}}z\left(t\right)z^{\prime }\left(j- t\right).}
+
+For identical laws the absolute value is at most \(\sum _{t}\frac{{z\left(t\right)}^{2}}{V}\) by Cauchy–Schwarz, hence at most \(\left\Vert z\right\Vert _{\infty }^{2}\). It is immaterial where the two intervals start. The construction requires fresh independent halves for each observation.
+
+For one ring half, count the points of any coset of \(DR\) in the half-open cube of side \(W_{2}\). Tile about those coset points by translates of \({D\left[- \frac{1}{2},\frac{1}{2}\right)}^{n}\). Every tile has volume \(V\) and maximum-norm radius at most \(\frac{d}{2}\), by the absolute row sum of negacyclic multiplication. The selected tiles cover the concentric cube of side \(W_{2}- d\) up to its boundary and fit inside the cube of side \(W_{2}+d\). Comparing volumes yields
+
+% Typst line 248
+\PaperDisplay{\left(1- \frac{d}{W_{2}}\right)^{n}\le Vp\left(j\right)\le \left(1+\frac{d}{W_{2}}\right)^{n}.}
+
+% Typst line 250
+\subsection{Uniformity over all admissible proposals}
+
+The conjugate pairs improve the row sum bound. Put \(h_{0}=\frac{n}{2}\), \(s_{0}=\left\Vert f\right\Vert _{2}^{2}+\left\Vert g\right\Vert _{2}^{2}\). The nonnegative values of \(D\) in one half of the embeddings sum to \(h_{0}s_{0}\). Squaring and using Parseval gives \(\left\Vert D\right\Vert _{2}^{2}\le h_{0}s_{0}^{2}\). Since \(D_{0}=s_{0}\) and \(D_{h_{0}}=0\), Cauchy–Schwarz on the remaining \(2\left(h_{0}- 1\right)\) entries gives
+
+% Typst line 252
+\PaperDisplay{d\le \left(1+\left(h_{0}- 1\right)\sqrt{2}\right)s_{0}<6083256.}
+
+The lower-side discrepancy is no larger than the upper one by the binomial expansion. Hence the tent kernel satisfies Theorem 1 with
+
+% Typst line 254
+\PaperDisplay{\varepsilon _{r}=\left(\left(1+\frac{6083256}{2^{104}}\right)^{512}- 1\right)^{2}<2^{- 144.927}.}
+
+This argument applies to every generating pair of the indicated size. There is no exceptional content class to remove from the proposal distribution.
+
+% Typst line 257
+\begin{PaperTable}{@{}P{0.29000000}P{0.33000000}P{0.38000000}@{}}{3}
+\toprule
+\textbf{Input to the mask} & \textbf{Random words per coefficient} & \textbf{Role of the width} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Input to the mask} & \textbf{Random words per coefficient} & \textbf{Role of the width} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+First coordinate & One 27-bit word, centred & Contains the first coordinate for every admissible offset. \\
+Second coordinate & Two 104-bit words, added before shifting by \(2^{104}\) & Each is uniform on \(2^{104}\) consecutive integers. The sum has the squared residue error. \\
+Rounding & One public 187-bit word per coordinate of the two rows & The residue proof holds for each choice. Finite rounding also uses randomness of the grid. \\
+\end{PaperTable}
+
+\textbf{Why the kernel is the relevant direction.} If one samples the multipliers first, the probability of a public value depends on how its entire solution set intersects the sampling region. Here the uniform first coordinate removes the first constraint separately for each rounding offset. It is enough to make the other coordinate smooth modulo a single ideal. The proof does not require the second offsets to be equidistributed. In the scalar case they can be concentrated on a very short arc, as Appendix D shows.
+
+The identities in this section concern exact rounding. Section 5 bounds the error of implementing it. A later public choice of pairs can be arbitrary within the stated solver rule because the proof in §8 replaces the entire observations on which it acts.
+
+% Typst line 267
+\section{Exact predicates and finite masks}
+
+% Typst line 268
+\subsection{Descent and the reciprocal}
+
+Set \(B_{0}=D,\allowbreak{}A_{0}=1\). At each level split \(B=B_{e}\left(Y\right)+XB_{o}\left(Y\right)\) with \(Y=X^{2}\), and similarly for \(A\). Replace the pair by
+
+% Typst line 270
+\PaperDisplay{B^{\prime }=B_{e}^{2}- YB_{o}^{2},\quad A^{\prime }=A_{e}B_{e}- YA_{o}B_{o}}
+
+in half the degree. The first is \(B\left(X\right)B\left(- X\right)\), the second is the even part of \(A\left(X\right)B\left(- X\right)\). Their ratio averages \(\frac{A}{B}\) over the two square roots. After nine levels \(B_{9}=\operatorname{N}\left(D\right)>0\) and \(\frac{A_{9}}{B_{9}}\) averages \(\frac{1}{D}\) over all embeddings, extracting exactly its constant coefficient. The orthogonal test therefore compares \(q^{2}2^{32}A_{9}\) and \(72107278641426B_{9}\) over integers.
+
+For an embedding write \(D_{z}=D\left(z\right)\). Conjugate pairs coincide, so \(D_{z}\le S=256\cdot 16822\) by Parseval. The orthogonal test gives \(\sum \frac{1}{D_{z}}<C=256\cdot \frac{72107278641426}{q^{2}2^{32}}\) over one root of each pair. By Cauchy–Schwarz the other 255 contribute at least \(\frac{255^{2}}{S}\) to this reciprocal sum and at least \(\frac{255^{2}}{C}\) to the direct sum. Thus
+
+% Typst line 274
+\PaperDisplay{\frac{1}{D_{z}}<C- \frac{255^{2}}{S}<\frac{1}{70},\quad D_{z}<S- \frac{255^{2}}{C}<2^{21}.}
+
+Some intermediate bounds below use the weaker lower bound 35.1. Put \(p=187\). From \(E_{0}=2^{p- 23}\) take 27 steps
+
+% Typst line 276
+\PaperDisplay{E_{j+1}=E_{j}+\left\lfloor E_{j}\frac{2^{p}- DE_{j}}{2^{p}}\right\rfloor .}
+
+For \(e_{j}=1- D\frac{E_{j}}{2^{p}}\), the floor residual has spectral norm at most \(n\), so \(\operatorname{sp}\left(e_{j+1}\right)\le {\operatorname{sp}\left(e_{j}\right)}^{2}+nS2^{- p}\). To verify the constants using integer arithmetic start at \(u_{0}=1- \frac{70}{2^{23}}\) and iterate \(u_{j+1}=2^{- 256}\left\lceil 2^{256}\left(u_{j}^{2}+nS2^{- p}\right)\right\rceil\). All 27 upper bounds are below one. For \(j\ge 23\) they are below \(2^{- 99}\) and for \(j\ge 24\) at most \(2^{- 154}\). This finite recurrence is also checked in the accompanying certificate. Write \(E=E_{27}\) and \(e=e_{27}\).
+
+% Typst line 279
+\subsection{Coupling finite rounding to the exact experiment}
+
+Compute \(Y=DMw\) without division. Set \(x_{1}=\left\lfloor E\frac{Y}{2^{p}}\right\rfloor\) and use
+
+% Typst line 281
+\PaperDisplay{x=x_{1}+\left\lfloor \frac{E\left(Y- Dx_{1}\right)}{2^{p}}+\tau \right\rfloor .}
+
+Because \(x_{1}\) is integral, this is \(\left\lfloor Mw+\xi +\tau \right\rfloor\) with \(\xi =- e\left(Mw- x_{1}\right)\). Each component of \(Mw\) has spectral norm at most \(nW_{2}\sqrt{\frac{2}{35.1}}<2^{111}\) by Cauchy–Schwarz in each embedding. Thus \(\left\Vert Mw- x_{1}\right\Vert _{\infty }\le 1+2^{- 43}\). The last Newton floor has coefficient error of Euclidean norm at most \(\sqrt{n}\). Its image under multiplication by \(\frac{D}{2^{p}}\) has Euclidean norm at most \(\sqrt{n}2^{- 166}\) by Parseval. The remaining residual \(e_{26}^{2}\) has spectral norm at most \(2^{- 308}\). Use \(\left\Vert e\right\Vert _{1}\le \sqrt{n}\left\Vert e\right\Vert _{2}\) and convolution to get
+
+% Typst line 283
+\PaperDisplay{\left\Vert \xi \right\Vert _{\infty }\le n\left(2^{- 308}+2^{- 166}\right)\left(1+2^{- 43}\right)\mathrel{=:} \eta .}
+
+For a real \(v\) and integer \(T>0\), summing \(\left\lfloor v+\frac{j}{T}\right\rfloor\) over \(0\le j<T\) gives \(\left\lfloor Tv\right\rfloor\) by counting the carries of the fractional part. Two arguments at distance \(a<1\) therefore round differently on at most \(Ta+1\) grid points by monotonicity. A union bound couples the entire rounded vector, public thresholds included, with failure probability
+
+% Typst line 286
+\PaperDisplay{d_{r}=2n\left(\eta +2^{- 187}\right).}
+
+This comparison precedes conditioning on success. Even outside the coupling, \(\left\Vert Lx- w\right\Vert _{\infty }<\beta \left(1+\eta \right)<b+1\), so the actual kernel coordinate is bounded by \(W_{2}+b\).
+
+% Typst line 291
+\section{A short solution with exact rounding}
+
+Inspect pairs in order of arrival, breaking ties by the earlier index. For a pair of kept openings with coprime norms, find public \(x,\allowbreak{}y\) with \(x\gamma _{i}+y\gamma _{j}=1\). Verify the identity in \(R\) and require \(\left\Vert x\right\Vert _{1}+\left\Vert y\right\Vert _{1}\le 2^{48}\). Failure simply advances the public search. Any fixed public procedure with those checks works. For instance obtain a solution by extended gcd on the norms and the two integral adjugates. Reduce its size by subtracting multiples of \(\left(\gamma _{j},- \gamma _{i}\right)\) using nearest-integer projection. A bounded public routine can skip pairs on exceptions. We specify the deterministic fallback in Appendix A. The T2 port uses this exact routine for every eligible pair. Its refusals, including any size failure, are public.
+
+Put \(u=xr_{i}+yr_{j}\), \(v=x\lambda _{i}+y\lambda _{j}\). Then \(fu+gv=1\). Initialise \(\left(F,G\right)=\left(- qv,qu\right)\). Each update subtracts \(k\left(f,g\right)\) and preserves the equation. Write \(U=Ff^{\ast }+Gg^{\ast }\), \(c=\frac{U}{D}\), and \(\operatorname{round}\left(a\right)=\left\lfloor a+\frac{1}{2}\right\rfloor\) coefficientwise, with \(\operatorname{round}\) denoting nearest rounding towards the larger integer at ties.
+
+% Typst line 296
+\subsection{Three approximate updates}
+
+First use \(k=\operatorname{round}\left(E\frac{\left\lfloor \frac{U}{2^{64}}\right\rfloor }{2^{p- 64}}\right)\). Recompute \(U\) and use \(k=\operatorname{round}\left(E\frac{U}{2^{p}}\right)\) twice more. For the initial quotient,
+
+% Typst line 298
+\PaperDisplay{c_{0}=- \frac{q\left(x\omega _{i}+y\omega _{j}\right)}{D},\quad \operatorname{sp}\left(c_{0}\right)\le qn2^{48}\frac{W_{2}+b}{35.1}<2^{170}.}
+
+The first floor drops a polynomial \(l\) with coefficients in \(\left[0,2^{64}\right)\) before scaling. Thus \(c_{1}=ec_{0}+\left(1- e\right)\frac{l}{D}- r_{1}\), where all rounding offsets \(r_{i}\) have coefficient magnitude at most \(\frac{1}{2}\). Subsequently \(c_{i}=ec_{i- 1}- r_{i}\). Consequently
+
+% Typst line 300
+\PaperDisplay{\operatorname{sp}\left(c_{1}\right)<2^{69},\quad \operatorname{sp}\left(c_{2}\right)<257,\quad \left\Vert c_{3}\right\Vert _{\infty }\le \frac{1}{2}+257\cdot 2^{- 154}.}
+
+For the first inequality use \(2^{16}+1.01n\frac{2^{64}}{35.1}+\frac{n}{2}\). These bounds hold on every accepted public pair, irrespective of how often the public algorithm succeeds.
+
+% Typst line 303
+\subsection{Removing the duplicate conjugate factor}
+
+% Typst line 304
+\begin{PaperResult}{res:theorem-2}{Theorem 2. Exact correction}
+Suppose \(fR+gR=R\), both norm tests of §2 pass, \(fG- gF=q\) in \(R\) and \(\left\Vert c\right\Vert _{\infty }<\frac{3}{2}\). With the reciprocal of §5 the private correction below returns the unique canonical solution. It needs neither a public guard nor a full norm denominator.
+\end{PaperResult}
+
+\emph{Proof.} View \(B_{j}\) in \(R\) by substituting \(X^{2^{j}}\) for its variable. Write \(B_{j}^{- }\) for substitution of \(- X^{2^{j}}\). Then \(B_{j}B_{j}^{- }=B_{j+1}\). At level eight the subfield is \(\mathbb{Q} \left(i\right)\). The polynomial \(B_{8}\) is fixed by conjugation since its factors are real at every embedding. Explicitly the 256 roots mapping to \(i\) are conjugate to the 256 mapping to \(- i\), with equal products. Hence \(B_{8}=H\) is a positive integer and \(B_{9}=H^{2}\). Set
+
+% Typst line 307
+\PaperDisplay{a=U\prod _{j=0}^{7}B_{j}^{- }=Hc,\quad s_{i}=\left[\left(EU\right)_{i}<0\right].}
+
+The sign may be wrong near zero. But \(\left\Vert E\frac{U}{2^{p}}- c\right\Vert _{\infty }\le 2^{- 154}\operatorname{sp}\left(c\right)<768\cdot 2^{- 154}\), so it is correct whenever \(\left|c_{i}\right|\ge \frac{1}{2}\).
+
+% Typst line 310
+\subsection{One boundary per coefficient}
+
+Set
+
+% Typst line 312
+\PaperDisplay{X_{i}=2a_{i}+\left(2s_{i}- 1\right)H,\quad k_{i}=1- s_{i}- \left[X_{i}<0\right].}
+
+If \(s_{i}=0\), this gives \(\left[c_{i}\ge \frac{1}{2}\right]\). If \(s_{i}=1\), it gives \(- \left[c_{i}<- \frac{1}{2}\right]\). Either gives zero inside the open central interval. At \(- \frac{1}{2}\) it gives zero and at \(+\frac{1}{2}\) it gives one. These are exactly \(\left\lfloor c_{i}+\frac{1}{2}\right\rfloor\) throughout the stated domain. Subtracting \(k\left(f,g\right)\) proves the theorem. \(\square\)
+
+The test sign is computed privately on the numerator \textbf{after} the three passes. The approximation above gives \(\left\Vert EU\right\Vert _{\infty }<2^{188}\) when \(\left\Vert c\right\Vert _{\infty }<\frac{3}{2}\), within the 213-bit comparison used in the evaluator. All paths execute the same circuit. In particular an observer learns neither which boundary was tested nor how often the approximate reduction required correction.
+
+% Typst line 317
+\subsection{A circuit without the full adjugate}
+
+Use radix \(B=2^{128}\) with nonnegative low digits and signed top. The tail \(P_{j}=\prod _{i=j}^{7}B_{i}^{- }\) is built from \(P_{7}=B_{7}^{- }\) down to \(P_{3}\). A level-\(j\) output lives in degree \(\frac{512}{2^{j}}\). Lift the preceding tail by inserting zeros in odd positions before multiplying. The first tail uses the signed digits obtained by negating odd coefficients, without carries.
+
+For a root \(z\), the factors of \(P_{j}\left(z\right)\) are the values \(D\left(w\right)\) for \(w^{256}=z^{256}\) excluding those with \(w^{2^{j}}=z^{2^{j}}\). Indeed the disjoint classes are distinguished by the first level where the powers agree. No class contains conjugate partners, since conjugation exchanges the two level-eight roots. Their sum is at most \(S\). The arithmetic–geometric mean inequality bounds every coefficient by \(\left(\frac{S}{t}\right)^{t}\) for \(t=256- 2^{j}\). In particular \(H\le 16822^{256}<2^{3594}\).
+
+% Typst line 321
+\begin{PaperTable}{@{}P{0.16666667}P{0.16666667}P{0.16666667}P{0.16666667}P{0.16666667}P{0.16666667}@{}}{6}
+\toprule
+\textbf{Level \(j\)} & \textbf{Degree} & \textbf{\(t\)} & \textbf{Bits} & \textbf{Input limbs} & \textbf{Output} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Level \(j\)} & \textbf{Degree} & \textbf{\(t\)} & \textbf{Bits} & \textbf{Input limbs} & \textbf{Output} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+6 & 8 & 192 & 2775 & 9 × 17 & 22 \\
+5 & 16 & 224 & 3188 & 5 × 22 & 25 \\
+4 & 32 & 240 & 3392 & 3 × 25 & 27 \\
+3 & 64 & 248 & 3493 & 2 × 27 & 28 \\
+\end{PaperTable}
+
+The bit entries certify \(S^{t}<2^{\text{bits}}t^{t}\). Each digit convolution position has at most 128 terms, each of magnitude at most \(B^{2}\). Including the incoming carry its absolute value is below \(2^{264}\). Propagate by signed floor division by \(B\). Fold unused positions linearly into the final digit using the total magnitude bound.
+
+Form \(V=UB_{0}^{- }B_{1}^{- }B_{2}^{- }=cB_{3}\) directly in the field. Each partial product is \(cB_{j}\) for \(j\le 3\). At each embedding \(\left|B_{3}\right|\le \left(\frac{S}{8}\right)^{8}<2^{153}\) by the same distinct-pair argument, and earlier levels satisfy the weaker common bound as well. Hence \(\operatorname{sp}\left(V\right)<768\cdot 2^{153}\). Multiply \(V\) by the 28 lifted digit polynomials of \(P_{3}\). The result is a signed, unnormalised representation of \(a\). The next two subsections give the precise carry and cost analysis.
+
+% Typst line 333
+\subsection{Fusing the carry with the comparison}
+
+For each coefficient double these 28 positions, append a zero, then add \(\left(2s_{i}- 1\right)\) times each of the 29 base-\(B\) digits of \(H\). Since \(H\) is a positive scalar below \(2^{3594}\), any higher digits in the stored tower are zero. If the incoming carry has magnitude at most \(2^{173}\), the next position including this carry has magnitude bounded by
+
+% Typst line 335
+\PaperDisplay{2n\cdot 768\cdot 2^{153}B+B+2^{173}<2^{301}.}
+
+Floor division by \(B\) therefore preserves the carry invariant even for negative inputs. Start at carry zero and propagate only 27 times. If the remaining positions are \(v_{27},\allowbreak{}v_{28}\) and the last carry is \(l\), then
+
+% Typst line 337
+\PaperDisplay{v_{27}+Bv_{28}+l=\left\lfloor \frac{X_{i}}{B^{27}}\right\rfloor .}
+
+This follows inductively from Euclidean division with remainder in \(\left[0,B\right)\). The right side is negative exactly when \(X_{i}\) is negative. Its magnitude is below \(2^{141}\) since \(\left|X_{i}\right|<4H\) and \(B^{27}=2^{3456}\). The left side can be formed modulo the field before interpreting it as a centred integer. Only the result requires the bound. No comparison depends on a wrapped intermediate.
+
+% Typst line 340
+\subsection{Counting products and conversions}
+
+A degree-\(m\) product of polynomials with \(l,\allowbreak{}r\) limbs takes \(m\left(l+r- 1\right)\) field multiplications. Evaluate the digit variable at \(l+r- 1\) distinct field points, perform negacyclic multiplication by the length-\(m\) twisted Fourier transform and interpolate. The field below has all required roots and more than enough points. The transforms are linear and local in the model. Normalising to \(d\) limbs takes \(m\left(d- 1\right)\) exact truncations. In the main product a high digit can be signed. Evaluation and interpolation are over the field and require no signed interpretation until extraction of the bounded positions.
+
+% Typst line 342
+\begin{PaperTable}{@{}P{0.37000000}P{0.23000000}P{0.23000000}P{0.17000000}@{}}{4}
+\toprule
+\textbf{Operation} & \textbf{Products} & \textbf{Truncations} & \textbf{Signs} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Operation} & \textbf{Products} & \textbf{Truncations} & \textbf{Signs} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Four tail levels & 3,\allowbreak{}272 & 3,\allowbreak{}112 & 0 \\
+Three low factors & 1,\allowbreak{}536 & 0 & 0 \\
+Final product & 14,\allowbreak{}336 & 0 & 0 \\
+Boundary selection & 512 & 0 & 512 \\
+Signed denominator and carry & 14,\allowbreak{}848 & 13,\allowbreak{}824 & 512 \\
+Subtract \(k\left(f,g\right)\) & 1,\allowbreak{}024 & 0 & 0 \\
+\textbf{Total} & \textbf{35,\allowbreak{}528} & \textbf{16,\allowbreak{}936} & \textbf{1,\allowbreak{}024} \\
+\end{PaperTable}
+
+The last two columns sum to 17,\allowbreak{}960 derived calls. The earlier circuit used the product down from \(B_{8}^{- }\), normalised both the adjugate and its product with \(U\), and compared against both boundaries with 57 limbs. Its corresponding counts were 87,\allowbreak{}196 products, 142,\allowbreak{}452 truncations and 1,\allowbreak{}024 signs. The replacement is pointwise identical on the full input domain of Theorem 2. It consumes no public randomness and adds no public opening. Under the ideal interface the two programs therefore have identical key and specified leakage laws, apart from the publicly fixed command schedule.
+
+% Typst line 354
+\section{Testing the two resultants}
+
+The public Bézout identity certifies that \(f,\allowbreak{}g\) generate the unit ideal. This alone does not enforce coprime integer norms. Distinct prime ideals above one rational prime can divide the two inputs separately. For example in \(\mathbb{Z} \left[i\right]\) the inputs \(2+i,\allowbreak{}2- i\) generate the unit ideal but both have norm five. We enforce the stronger predicate defining \(\mu\).
+
+Compute \(a=\operatorname{N}\left(f\right),\allowbreak{}b^{\prime }=\operatorname{N}\left(g\right)\) privately by the same norm descent. They are positive by parity and irreducibility and each is at most \(16822^{256}<2^{3594}\) by Parseval and arithmetic–geometric mean. Write \(D_{s}=a^{2}+\left(b^{\prime }\right)^{2}\), choose the secret \(s\) with \(2^{7188}\le 2^{s}D_{s}<2^{7189}\), and write \(D^{\prime }=2^{s}D_{s}\). Obtain \(2^{s}\) by decomposing \(D_{s}\) into bits and selecting its highest one by prefix OR. No index is released.
+
+\textbf{Sampling.} Use §4 over the integers with \(a,\allowbreak{}b^{\prime }\), first half-width \(2^{3600}\) and margin \(2^{3595}>a+b^{\prime }\). Write \(H_{s}=2^{7262- s}\). The kernel is the sum of two independent uniforms on \(I\left(\frac{H_{s}}{2}\right)\). To obtain it at the secret scale, take fresh independent \(U_{s},\allowbreak{}V_{s}\) uniform below \(2^{7262}\) and compute
+
+% Typst line 360
+\PaperDisplay{2^{s}w_{2}=\left(2^{s}U_{s}\bmod 2^{7262}\right)+\left(2^{s}V_{s}\bmod 2^{7262}\right)- 2^{7262}.}
+
+Each residue divided by \(2^{s}\) is uniform below \(H_{s}\) since \(0\le s\le 7187\). The reductions precede addition. Compute \(2^{s}Y\) as in §5. Reveal only thresholds, keep bits and kept combinations. Require six keeps before a seventh rejection, then require their gcd to equal one.
+
+\textbf{Soundness and law.} Every opening belongs to \(a\mathbb{Z} +b^{\prime }\mathbb{Z}\) even with finite rounding, so acceptance implies coprimality. On coprime inputs use Theorem 1 with \(\varphi =a\left(b^{\prime }\right)^{- 1}\bmod D_{s}\). Write \(\frac{H_{s}}{D_{s}}=Q+\lambda _{0}\) with integer part \(Q\ge 2^{73}\). Each half has \(Q\) or \(Q+1\) points per residue. The larger count occurs on a fraction \(\lambda _{0}\) of the residues. The mean squared relative error and hence the bound for the sum are
+
+% Typst line 364
+\PaperDisplay{\lambda _{0}\frac{1- \lambda _{0}}{\left(Q+\lambda _{0}\right)^{2}}\le 2^{- 148}\mathrel{=:} \varepsilon _{s}.}
+
+The uniform comparison keeps with probability \(\frac{31}{32}\). Thus the full exact observation costs at most \(\left(\frac{31}{32}\right)\varepsilon _{s}\) in variation.
+
+\textbf{Finite computation.} Use \(p_{s}=3819\), \(J=7189+p_{s}=11008\). From \(E_{s}=2^{p_{s}}\) iterate \(E_{s}\to E_{s}+\left\lfloor E_{s}\frac{2^{J}- D^{\prime }E_{s}}{2^{J}}\right\rfloor\) twelve times. The residual \(1- D^{\prime }\frac{E_{s}}{2^{J}}\) starts in \(\left[0,\frac{1}{2}\right]\), stays nonnegative and is at most its preceding square plus \(2^{- 3819}\). Iteration gives at most \(3\cdot 2^{- 3819}\) (round the upper recurrence upward to multiples of \(2^{- 3900}\) at each step).
+
+Keep 192 fractional bits by flooring \(E_{s}2^{s}\frac{Y}{2^{J- 192}}\), divide by \(2^{192}\) and round with independent public thresholds on that grid. Each exact quotient has magnitude at most \(2^{3600}+2^{74}\operatorname*{max}\left(a,b^{\prime }\right)<2^{3669}\). The first term uses \(a,\allowbreak{}b^{\prime }\le D_{s}\), the second \(2^{7262- s}\le 2^{74}D_{s}\). Thus the two-coordinate grid argument of §5 gives coupling failure at most
+
+% Typst line 370
+\PaperDisplay{d_{s}=2\left(3\cdot 2^{- 150}+2\cdot 2^{- 192}\right).}
+
+% Typst line 374
+\section{Joint security across stopped sessions}
+
+A \textbf{good proposal} means one satisfying all five tests in §2, whether or not the public search and certificate would succeed. This is a mathematical classification. The parties never open it. A proposal outside this set cannot deliver a key. The early tests are exact, the certificate is perfectly sound, and any pair reaching the range test has been corrected to its canonical representative. This observation lets us leave every bad proposal unchanged in the simulation.
+
+% Typst line 377
+\begin{PaperResult}{res:theorem-3}{Theorem 3. Simulation of the entire stopped interaction}
+In the arithmetic hybrid of §3, for any static malicious coalition of up to \(N- 1\) parties there is a straight-line simulator such that for every observer and final event \(W\),
+
+% Typst line 378
+\PaperDisplay{\left|\operatorname{Pr}_{\text{hyb}}\left(W\right)- \operatorname{Pr}_{\text{ideal}}\left(W\right)\right|\le \varepsilon _{\text{int}}<2^{- 133.80}.}
+
+With the exact public solver the bound improves to \(2^{- 135.79}\). This includes all 64 sessions and 16 grants, aborted attempts, partial releases, delivery decisions and subsequent identical permitted uses of the delivered keys. The observer may have quantum state independent of the fresh classical randomness, with a classical interface throughout. The theorem gives no security guarantee for the subsequent operations themselves.
+\end{PaperResult}
+
+% Typst line 381
+\subsection{First comparison · couple before selection}
+
+\emph{Proof.} Imagine independent proposal pairs drawn in advance, including unused \(g\) values. Let \(A=64\cdot 65+16=4176\). There are at most \(64\cdot 64\) early failures, 16 granted reservations, and at most one additional attempt per session stopped or refused before reserving. Thus at most \(A\) starts and at most 80 candidates computing the reciprocal. In particular a scheduler that stops after seeing the last early bit cannot force an unbounded number of reciprocals.
+
+Modify good proposals only. Replace their ring and scalar roundings by the exact experiments and replace the integer lifts at the two root openings by standard representatives plus \(q\) times fresh masks of the same lengths. Leave residues unchanged. For each root of a good proposal the first residue is independent uniform nonzero since \(s\) in §3 is nonzero modulo \(q\). The sequence of accept bits in rejection sampling is independent of the accepted values by conditioning on each success pattern. The second residue is precisely the public key at that root.
+
+Write \(L_{0}=2935\left(q- 1\right)\). On a good proposal both evaluations have magnitude at most \(L_{0}\) since \(\sqrt{n\cdot 16822}<2935\). An integer \(d\) replaced by its least residue shifts the progression of possible masked values by \(\left\lfloor \frac{d}{q}\right\rfloor\) steps. Uniform intervals of length \(T\) shifted by \(j\) have variation distance \(\operatorname*{min}\left(1,\frac{\left|j\right|}{T}\right)\) by their overlap. At the first opening \(\left|\left\lfloor r\frac{s}{q}\right\rfloor \right|\le L_{0}\), including negative shifts. At the second, the extra factor is at most \(q- 1\), giving at most \(qL_{0}\). Couple the lifts conditional on their residues, retaining the same blinder. Fresh masks permit this sequentially.
+
+Each reservation uses at most 24 ring and 12 scalar draws, including a terminal rejection. A stop within a draw is covered by coupling the complete draw before applying the stopping rule. Only good proposals pay a lift charge. Such a proposal reaching its first lift must proceed to a grant or consume one terminal stop or refusal, since all its early tests pass. Hence at most 80 good first vectors need coupling, including interrupted ones. All bad proposals keep their original lifts. The union bound along identical prefixes gives a distance to the modified process \(J\) of at most
+
+% Typst line 389
+\PaperDisplay{\delta =16\left(24d_{r}+12d_{s}\right)+nL_{0}\left(\frac{80}{2^{175}}+16\frac{q}{2^{188}}\right).}
+
+No division by the probability of acceptance, or of an adversary’s selection event, occurs.
+
+% Typst line 393
+\subsection{Second comparison · replace a complete observation}
+
+Starting from \(J\), on good proposals replace each exact ring observation by an independent uniform point of \({I\left(W_{1}\right)}^{n}\) censored outside \(C\). This means emitting a rejection symbol there and otherwise the kept point. Replace scalar observations analogously. Sample the public thresholds independently as before. Follow the public search, limits and gcd test exactly. On a good proposal any successful public search produces the same canonical completion. Therefore it suffices to emit the passing range bit and use the proposal’s canonical key if delivery is reached. No private mask values need to be constructed. Call the resulting experiment \(U\).
+
+\textbf{Stopping lemma.} Suppose two classical services start in the same state. At a common history, including the semantic private state, they jointly generate the next private update and the next disclosure, of conditional variation at most \(a\left(h\right)\). A disclosure can be a whole vector buffered for release. Pauses, partial release and other actions on this buffer are identical operations given its contents. The variation of the interaction is at most
+
+% Typst line 397
+\PaperDisplay{\mathbb{E}_{U}\sum _{\text{reached }h}a\left(h\right),}
+
+where \(U\) denotes the reference service. Indeed couple the next draws maximally while the histories agree. The probability of the first disagreement at a history is at most the common prefix mass times the local error. That mass is at most the reference prefix mass. Summation proves the claim. The statement allows the bound to depend on hidden proposals. For indistinguishable private representations it suffices to retain the state that determines all later interface laws.
+
+Here this last condition needs proof. Keep the proposals, current counters, all public data, blinders needed for the last lift, retained public mask values and the delivered keys. A good proposal needs no private mask data in this state. Pair selection, public traces, stopping and the certificate gcd use only the observations. For either choice of private multipliers yielding a verified pair the private path has fixed command lengths, the range bit is one and the key is the same by Theorem 2. A failed search erases its private data. A scalar multiplier is never used again. A partially released observation can be generated privately at once since no later choice changes how it is computed. Bad proposals keep their complete actual state in both worlds.
+
+In particular a threshold vector, keep bit and potential kept value form \textbf{one} observation. Its two fresh halves have no separate disclosures. Conditional on any past, §4 and §7 bound its exact distance by \(\varepsilon _{r}\) or \(\varepsilon _{s}\), even at fixed thresholds. Hence
+
+% Typst line 403
+\PaperDisplay{\operatorname{TV}\left(J,U\right)\le 16\left(24\varepsilon _{r}+12\varepsilon _{s}\right).}
+
+Finite rounding uses the joint threshold law before release. Its error bound need not hold after conditioning on a selected threshold.
+
+% Typst line 406
+\subsection{Why the new experiment is ideal}
+
+The simulator draws a dummy proposal per attempt and classifies it privately. This is feasible without a conditional sampler. Compute the two resultants and use integer extended gcd and adjugates for an exact solution when coprime, then reduce with the rational inverse of \(D\) and apply the range test. The computations have polynomial bit size by the determinant bounds. The dummy proposal is independent of past sessions.
+
+On a bad dummy run the actual attempt, which cannot succeed. If it needs a reservation, request a failed one and emit the genuine late trace on a grant. On a good dummy use \(U\)’s public experiment. Its pre-reveal tape is independent of the value of the good dummy. The range bit, if reached, is one and the scalar observations have their independent comparison law. Before requesting a grant, precompute the local continuation under uninterrupted service. Request a sample exactly if it reaches S12. Otherwise request a failed grant and use that same tape. No rejection sampling of traces is needed. Refusal discards the tape. On a grant release it incrementally and forward any stop, even before a prospective success. Precomputation is invisible because the adversary supplies no arithmetic inputs.
+
+% Typst line 411
+\subsection{Delivery and quantum observers}
+
+Conditional on a good dummy, its value has law \(\mu\). Since the public tape before reveal is independent of this value, an independent ideal key may replace it on a sampled reservation. At reveal the simulator uses the ideal \(h\) for the fresh lifts. The same key stays behind the delivered handles. Replacement holds jointly by independence of the dummy streams and isolation of the sessions, including sessions whose release was prevented. It does not condition on which key the adversary ultimately retains. This proves equality of the simulated ideal view with \(U\).
+
+For a quantum observer, maintain a classical history and its subnormalised positive observer state. On identical histories the next observer instrument, including any private quantum channel between messages, is common. Couple only classical service choices. Send the common mass of each outcome through this instrument, retaining identical subnormalised states on the common part. The unmatched trace at a service transition is at most its local variation times the trace still matched there. It never increases under later instruments when their outcomes are retained. Induction gives the stopping lemma with the reference history probabilities obtained by tracing the states. A measurement can distinguish the final states by at most the total unmatched mass. This argument copies no quantum register and does not rewind. Equivalently, telescope the difference of classical transition kernels using trace-norm contraction of their common continuations. For countably many coin trials truncate first and pass to the limit by almost sure termination.
+
+Combining the comparisons gives
+
+% Typst line 417
+\PaperDisplay{\varepsilon _{\text{int}}=\delta +16\left(24\varepsilon _{r}+12\varepsilon _{s}\right)<2^{- 133.80}.}
+
+To improve it, apply the stopping lemma \textbf{directly} from finite to uniform. At each reached mask the triangle inequality costs \(d_{r}+\varepsilon _{r}\) or \(d_{s}+\varepsilon _{s}\). The reference expectations and a joint estimate of the lifts are proved in Appendix B. They give the second bound. \(\square\)
+
+% Typst line 421
+\subsection{Where the error is spent}
+
+% Typst line 422
+\begin{PaperTable}{@{}P{0.46000000}P{0.26000000}P{0.28000000}@{}}{3}
+\toprule
+\textbf{Mechanism} & \textbf{Maximum charge} & \textbf{Base-two log} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mechanism} & \textbf{Maximum charge} & \textbf{Base-two log} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Ring rounding & 384 draws & \ensuremath{-}138.4150 \\
+Scalar rounding & 192 draws & \ensuremath{-}139.8301 \\
+Both integer lifts & 80 and 16 & \ensuremath{-}134.1954 \\
+Ring tent residue & 384 draws & \ensuremath{-}136.3422 \\
+Scalar tent residue & 192 draws & \ensuremath{-}140.4150 \\
+\textbf{Sum under these caps} & one enrolment & \textbf{\ensuremath{-}133.8025} \\
+Both lifts by Appendix B & 80 and 16 & \ensuremath{-}136.0554 \\
+\textbf{Sum with exact solver} & one enrolment & \textbf{\ensuremath{-}135.7950} \\
+\end{PaperTable}
+
+The entries are rounded for display. The last row uses the expected numbers of masks in the reference process. All comparisons with stated decimal exponents are made by integer powers in the certificate. For instance \(x<2^{- 133.80}\) is equivalent for nonnegative rational \(x\) to \(2^{669}x^{5}<1\).
+
+\textbf{Selection.} For a predicate of a single key the probability that any sampled ideal key satisfies it is at most 16 times its \(\mu\)-probability by a union bound over fresh reservations. Thus the probability of delivering such a key in the hybrid is at most \(16\mu \left(W\right)+\varepsilon _{\text{int}}\). Appendix I treats a search game with a specified continuation interface. Conditioning on a rare delivery event can amplify an additive error. No equality with \(\mu\) after malicious selection is asserted.
+\textbf{Scope.} The finite hybrid protocol has exact support containment and exact completion. The ideal generator draws exactly from \(\mu\) at each sampled reservation. Finite windows, rounding and aborts are accounted for by the joint inequalities. Matching a particular implementation’s floating-point tests, solver restarts or seeded output distribution is a different claim.
+
+% Typst line 439
+\section{The arithmetic contract}
+
+This section checks that the ideal circuit fits the stated interface. Use \(P=\left(2^{228}- 31\right)2^{228}+1\). Modular exponentiation gives \(7^{\frac{P- 1}{2}}=- 1\bmod P\). Indeed this is a primality certificate. For any prime divisor the order of seven must contain the full factor \(2^{228}\), so that divisor exceeds \(\sqrt{P}\). The unit group thus supports the required power-of-two transforms. Interpret a decoded residue in \(\left[- \frac{P- 1}{2},\frac{P- 1}{2}\right]\).
+
+A bounded operation on \(\left|x\right|<2^{b}\) requests \(b+1+147\le 455\). These operations return a signed floor, a threshold floor, a comparison, or a decomposition of a nonnegative input. This interface precondition needs a separate proof of error for each conversion protocol. Products and sums may be formed modulo \(P\) by linearity and reduction. Values receiving an integer interpretation must have the bounds below.
+
+% Typst line 444
+\subsection{Ring computations}
+
+The early norms are at most \(1024\cdot 17^{2}\). Root lifts have magnitude below \(2^{203}\) even with the second mask. For the descent, \(B_{j}\) is a product of \(l=2^{j}\) embedded values and \(A_{j}\) is an average of products omitting one factor. Each is bounded by \(\left(2\frac{S}{l}\right)^{l}\) by arithmetic–geometric mean, using \(\left(2\frac{S}{l- 1}\right)^{l- 1}<\left(2\frac{S}{l}\right)^{l}\) for \(l\ge 2\). For the single-input norm descent use \(\left(2\frac{S}{l}\right)^{\frac{l}{2}}\) on squared moduli. The first splits therefore fit 161 and 289 bits at levels three and five.
+
+The first Newton update is local because its numerator divides exactly by the scaling power. It gives \(2^{p- 22}- 2^{p- 46}D\). For the middle steps \(3\le j\le 22\) split \(r=2^{p}- DE_{j}=2^{89}r_{h}+r_{l}\) by signed floor with \(0\le r_{l}<2^{89}\). The increment is
+
+% Typst line 448
+\PaperDisplay{\left\lfloor \frac{E_{j}r_{h}+\left\lfloor E_{j}\frac{r_{l}}{2^{89}}\right\rfloor }{2^{98}}\right\rfloor .}
+
+This is exact by integer division with remainder, including negative positions. Since \(\operatorname{sp}\left(E_{j}\right)<\frac{2^{p+1}}{35.1}\), \(\operatorname{sp}\left(r\right)<2^{p}\) and \(\operatorname{sp}\left(r_{l}\right)<n2^{89}\), the two products entering truncation fit 281 bits using \(\operatorname{sp}\left(r_{h}\right)\le 2^{98}+n\) and including the carry. The split itself fits 188 bits.
+
+At \(j=1\) both \(E_{1}\) and \(2^{p}- DE_{1}\) are divisible by \(2^{141}\). At \(j=2\) both corresponding quantities are divisible by \(2^{95}\) since \(2\cdot 141- 187=95\). Since \(2\cdot 95\ge 187\), use multiplication by the field inverse of \(2^{p}\) for these two exact integer quotients. For \(23\le j\le 26\) use one direct truncation since \(\operatorname{sp}\left(E_{j}r\right)<\frac{2^{2p+1- 99}}{70}<2^{270}\). The same 27 iterates result.
+
+For ring masks \(EY=2^{p}\left(1- e\right)Mw\), hence \(\operatorname{sp}\left(EY\right)<2^{307}\) by §5. The second product is \(2^{p}\left(1- e\right)\left(Mw- x_{1}\right)\) and fits 214 bits. The keep comparisons fit 27 bits since \(\left|\gamma _{i}\right|\le W_{1}+b\) and the tested interval uses \(W_{1}- b\). Before the first coarse update each numerator coefficient is at most \(q2^{48}\left(W_{2}+b\right)<2^{166}\). The shifted product before rounding is bounded by
+
+% Typst line 454
+\PaperDisplay{\left(1+2^{- 154}\right)\left(2^{170}+n\frac{2^{64}}{35.1}\right)2^{p- 64}}
+
+before adding the half unit. For a strict 293-bit bound, use the unrounded \(qn2^{48}\frac{W_{2}+b}{35.1}\) in place of \(2^{170}\), which gives less than \(2^{293}\) including \(2^{122}\). Subsequent products are \(2^{p}\left(1- e\right)c_{i}\) and fit 272 and 213 bits by §6, including rounding.
+
+% Typst line 457
+\subsection{Range, digits and exact shifts}
+
+The equation and the quotient imply
+
+% Typst line 459
+\PaperDisplay{\left(F,G\right)=c\left(f,g\right)+\frac{q\left(- g^{\ast },f^{\ast }\right)}{D}.}
+
+After correction each coefficient thus has magnitude at most \(\frac{4151}{2}+\frac{q}{\sqrt{35.1}}\), so the range comparisons with offsets up to 128 fit 13 bits. No integer interpretation of a large unreduced basis element is needed between public linear formation and exact evaluation of the bounded numerator. The signed correction bounds were proved in §6.
+
+For the trace descent use 2, 3, 5, 9, 17, 31 and 57 limbs from level 3 through 9. For each norm descent use 3, 5, 9, 16 and 29 limbs from level 5 through 9. These follow by rounding the bit bounds upward with one sign bit. A negative top limb can have magnitude up to the radix. In a product whose input degree is \(m\) and length \(l\), even and odd halves contribute together at most \(ml\) digit products per position. The displayed lists give \(ml\le 128\). In the trace comparison the constants \(q^{2}2^{32}\) and \(72107278641426\) multiply individual digits, with 57 digits sufficient for the difference by the bound on \(B_{9},\allowbreak{}A_{9}\). Carry propagation uses signed floor throughout.
+
+In §7 the scaled denominator has 57 digits, the reciprocal 30, and the nonnegative Newton residual numerator \(2^{J}- D^{\prime }E_{s}\) fits 86 unsigned digits. Its product with the reciprocal plus the shifted previous iterate fits 116 digits since the updated value is below \(2^{3819+2}\). The normalization power has at most 57 digits. The scaled first box coordinate has magnitude at most \(2^{10787}\) and the second at most \(2^{7262}\) by construction. The scaled numerator has magnitude below \(2^{10857}\) because \(2^{s}\operatorname*{max}\left(a,b^{\prime }\right)\le D^{\prime }\) and \(\operatorname*{max}\left(a,b^{\prime }\right)<2^{3594}\). Thus 85 digits suffice. The product with the reciprocal fits 115 digits. To round, the low 86 digits yield the fractional part. Keep the highest 192 of these 11,\allowbreak{}008 bits. Add the threshold carry at digit 86 before finishing propagation. The rounded coordinates have magnitude below \(2^{3669}\) using the strict slack in \(2^{3600}+2^{74}16822^{256}\).
+
+Let \(a_{s}=3\cdot 2^{- 150}+2^{- 192}\). After both approximation and rounding the first scalar image moves by at most \(\left(a+b^{\prime }\right)\left(1+a_{s}\right)\le 2\cdot 16822^{256}\left(1+a_{s}\right)<2^{3595}\). This bounds the \textbf{total} displacement. The contribution \(\left(a+b^{\prime }\right)a_{s}\) alone may exceed one. In particular the scalar has magnitude below \(2^{3601}\).
+
+% Typst line 469
+\subsection{The extra product in the scalar kernel}
+
+Use radix \(B=2^{128}\). Each 7,\allowbreak{}262-bit integer for §7 has 56 full digits and 94 high bits. Multiply each separately by the 57-digit shared power of two, reduce each product separately with 56 carries and a final 94-bit cut, then add corresponding digits. Subtract \(2^{94}\) from the sum of the two high digits. The low digits can now be as large as \(2B- 2\). The top digit is in \(\left[- 2^{94},2^{94}- 2\right]\). There is no carry pass after addition.
+
+In a scaled numerator, one product has a 29-digit factor and ordinary digits, the other a 29-digit factor and these double digits. Hence each output position is bounded by \(87B^{2}\) in magnitude. A product for forming the scaled masks needs at most 57 ordinary terms. Other scalar products need at most 57 or \(2\cdot 29\) ordinary terms per position. Local digit shifts fit the same overall allowance of 128 terms. The induction for a signed carry is
+
+% Typst line 473
+\PaperDisplay{\left\lceil \frac{128B^{2}+129B}{B}\right\rceil \le 129B,\quad 128B^{2}+129B<2^{264}.}
+
+Like the other signed truncations this works for negative coefficients, since the quotient is the floor and the remainder lies in \(\left[0,B\right)\). The folded high digit uses the bound on the represented integer. Interpolation and any folding prior to a bounded interpretation are field computations. Neither the sum of the low digits nor a partially folded value is interpreted prematurely as an ordinary 128-bit digit.
+
+In the keep test both endpoints are multiples of \(2^{3584}\), so the signed top digit suffices. Each test of \(l\le x\le h\) for a ring keep, coefficient range or scalar keep can use the complement of \(\left[\left(x- l\right)\left(h- x\right)<0\right]\). The two factors have magnitude at most \(2^{b}\), at least one strictly smaller, for \(b=27,\allowbreak{}13,\allowbreak{}19\) respectively. In the last case the top digit has magnitude at most \(2^{17}\) and the endpoint magnitude is 63,\allowbreak{}488. One product and one sign at width \(2b\) suffice, including endpoints. This changes no opened value.
+
+The only 307-bit request is the first ring-mask product. Every bound concerns the specified layout. Smaller fields or different masking overheads require a new check.
+
+% Typst line 482
+\section{From commands to a conditional security budget}
+
+Count one call per converted word, truncation, sign test or bit decomposition. Multiplications and private generation of shared random words use separate resources. In particular the ring kernel takes \(512\left(208- 105\right)=52736\) extra private random bits per mask, and the scalar kernel \(14524- 7263=7261\). Section 12 reports measurements on test inputs. Here all bounds cover an entire enrolment, irrespective of the rate of successful proposals.
+
+% Typst line 485
+\begin{PaperTable}{@{}P{0.36000000}P{0.21000000}P{0.43000000}@{}}{3}
+\toprule
+\textbf{Stage} & \textbf{Calls} & \textbf{Derivation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stage} & \textbf{Calls} & \textbf{Derivation} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Two proposal polynomials & 1,\allowbreak{}024 & One conversion per coefficient \\
+Blinder draws & 2,\allowbreak{}048/3 & Mean of 512 geometric waits \\
+Norm and trace & 930 & One norm bit, 928 carries, one sign \\
+Ring reciprocal & 32,\allowbreak{}768 & \(20\cdot 3n+4n\) floors \\
+One ring mask & 2,\allowbreak{}561 & \(4n\) floors and \(n+1\) signs \\
+Three updates & 2,\allowbreak{}048 & \(4n\) floors \\
+Exact correction & 17,\allowbreak{}960 & §6 \\
+Range & 1,\allowbreak{}025 & \(2n+1\) signs \\
+Scalar setup & 2,\allowbreak{}877 & Norms, scaling and reciprocal \\
+One scalar mask & 627 & Both scaled halves and the threshold carries \\
+\end{PaperTable}
+
+For the trace sum \(2\sum m\left(l- 1\right)\) over the seven degree and limb pairs from §9, starting at degree 64 and halving each time. Add 56 carries for the final comparison. This gives 928. The norm descents similarly give 308 from degree 16. Scalar setup adds \(2\cdot 56\) carries, 57 decompositions and \(12\left(85+115\right)\) carries. Blinders have 12,\allowbreak{}288 successful words among 16,\allowbreak{}384. Each trial uses one conversion, both predicates on bits.
+
+The scalar mask costs \(84+2\cdot 57\) for the scaled coordinates, \(2\cdot 84\) for the numerators, \(2\cdot 114\) for the rounded products, four threshold truncations, 28 carries and one sign. The total is 627. Compared with a single 95-bit high cut and one 57-digit kernel product, this adds 57 converted words and \(57+57- 1=113\) products by evaluation and interpolation. The per-mask product count is
+
+% Typst line 500
+\PaperDisplay{85+2\cdot 113+2\cdot 113+2\cdot 85+2\cdot 114+2\cdot 57+1=1050.}
+
+% Typst line 503
+\subsection{A whole-enrolment bound}
+
+Pad each possible start with fresh geometric waits. Aborting or running out of trials can only shorten them. By linearity of expectation, with the maxima in §8, the expected count is at most
+
+% Typst line 505
+\PaperDisplay{C=4176\left(1024+\frac{2048}{3}+930\right)+80\cdot 32768}
+
+% Typst line 506
+\PaperDisplay{\quad +16\left(24\cdot 2561+2048+17960+1025+2877+12\cdot 627\right)=15118528.}
+
+It includes failures, refusals, interrupted sessions and all reservations. With the blinder cap Appendix C gives a deterministic bound of 16,\allowbreak{}543,\allowbreak{}936. No mean measured on completed keys is used in either bound.
+
+% Typst line 509
+\begin{PaperResult}{res:theorem-4}{Theorem 4. Conditional implementation transfer}
+Assume an emulation with a common simulator and residual distinguishing error \(\varepsilon _{0}\) per enrolment. In addition, for each counted call assume at most \(b\in \left\{ 1,2\right\}\) statistical replacements, each with conditional error \(2^{- 147}\) or less at every reachable ideal prefix, including side information. With \(C\) the expected upper bound just derived,
+
+% Typst line 510
+\PaperDisplay{\left|\operatorname{Pr}_{\text{net}}\left(W\right)- \operatorname{Pr}_{\text{ideal}}\left(W\right)\right|\le \varepsilon _{\text{int}}+bC2^{- 147}+\varepsilon _{0}.}
+\end{PaperResult}
+
+\emph{Proof.} Replace operations in chronological order, comparing experiments with a common ideal prefix and the same remaining interactive machine. The conditional loss at the next transition is bounded by the assumed error times its probability of being reached under that prefix. Equivalently telescope the transition kernels from the first event onwards, using contraction for the remaining computation. Sum reach probabilities to obtain the expected count, first with a finite truncation and then by convergence of the finite mean. Include the residual error by triangle inequality and apply Theorem 3 last. For quantum side information the assumption must hold in trace distance on the joint state at each transition. \(\square\)
+
+For a strict sufficient test take the deterministic bound, \(b=2\) and \(\varepsilon _{0}\le 2^{- 123}\). Substitution gives a total below \(2^{- 121.42}\). The quantity \(\varepsilon _{0}\) must cover every other loss, including preprocessing, authentication, correlations across sessions, random word generation, counter enforcement and setup emulation. These are assumptions for a network theorem. Appendix G calculates a separate loss in an online model with specified ideal resources. No estimate of an actual backend’s residual error is inferred.
+
+% Typst line 517
+\subsection{Ordering of checked openings}
+
+The hiding calculation for an honest integer input is simple. Shifting a fresh uniform interval of length \(T\) by \(d\) changes its law by at most \(\frac{\left|d\right|}{T}\). A protocol using that calculation must prove the shift bound, freshness and absence of wrap or handle wrap explicitly, including conditioning on earlier public low bits. The arithmetic contract alone does not establish those hypotheses.
+
+For example, in multiplication using a triple \(\left(a,b,ab\right)\), altering the opening of \(x- a\) by \(e\) changes the computed result to \(xy+ey\). Even if the computed sharing has consistent authentication, its magnitude need no longer satisfy the next statistical mask’s premise. A delayed check of the earlier opening does not retract information already released.
+
+We therefore require Rule E9-d. Before an honest participant sends a share for a statistically masked or binary masked opening, a passed check must cover every earlier opening of that instance in both arithmetic and Boolean domains. Apply the rule inside compound commands. Check pending openings before a protocol opening and authenticate its value before use or release. Beaver differences, independent fresh coin disclosures and predicates on unused fresh coins, and the preprocessing edaBit check have their specified exemptions from the preceding check. They remain subject to their own integrity obligations. No exemption licenses an unchecked dependency on a key. A proof using a first failed check per authentication key must also serialize the decisions for that key and retire it on every non-pass, including interruption after partial disclosure. These requirements extend across sessions and any subsequent uses of the same authentication key.
+
+The reference implementation records order at command boundaries. A conversion doing an arithmetic opening followed by Boolean work and another conversion can require another internal check. Neither the number of checks nor Boolean integrity follows from the boundary trace. The theorem assumes a simulated implementation of the entire interface, including hidden conversions and the required scheduling. A signing protocol or a framework for authenticated sharing cannot supply that theorem merely by being named.
+
+% Typst line 528
+\section{The honest key law at finite precision}
+
+The additive coupling in Theorem 3 would be expensive if divided by a very small success probability. For an honest run we can instead count the \textbf{perturbed} rounding cells. The public pair routine here uses only kept points and their order, never thresholds. Honest control flow ignores the integer lifts except for residues and does not select on the key. Consider a single session with fresh counters.
+
+% Typst line 531
+\begin{PaperResult}{res:theorem-5}{Theorem 5. Pointwise honest law}
+Suppose the public routine accepts the pair of constant polynomials \(\left(1,1\right)\), for which \(\left(x,y\right)=\left(1,0\right)\) suffices. Conditional on honest delivery the finite protocol has exactly the support of \(\mu\). The ratio to the parent at every such key lies between \(\frac{1}{R_{0}}\) and \(R_{0}\), with \(R_{0}- 1<2^{- 134.98}\). No proposal or solver success frequency is assumed.
+\end{PaperResult}
+
+\emph{Proof.} Use dimension \(m=512\) or 1 and put \(l=2m\). Write the implemented rounding as \(\left\lfloor Mw+\xi \left(w\right)+\tau \right\rfloor\) with \(\left\Vert \xi \left(w\right)\right\Vert _{\infty }\le a_{0}<\frac{1}{4}\) and threshold denominator \(T\). Fix a kept value \(c\). In the residue count of Theorem 1 replace the half-open cell by
+
+% Typst line 534
+\PaperDisplay{\mathcal{E}_{\tau }^{- }=\mathbb{Z} ^{l}\cap L\left(\left[a_{0},1- a_{0}\right)^{l}- \tau \right),}
+
+% Typst line 535
+\PaperDisplay{\mathcal{E}_{\tau }^{+}=\mathbb{Z} ^{l}\cap L\left(\left[- a_{0},1+a_{0}\right)^{l}- \tau \right).}
+
+The sum over the smaller set gives a lower bound on \(\left(2W_{1}\right)^{m}\operatorname{Pr}\left[\gamma =c\mid \tau \right]\) and the larger an upper bound. Indeed the perturbation cannot change the designated floor for an inner offset, so the lower events are disjoint. Every actual inverse image occurs in the upper sum, where overcounting is harmless. The first coordinate fits because \(4150\left(1+\eta \right)<4151\) in the ring and §9 gives the corresponding scalar inequality. For a fixed offset the weight is still the probability of a full kernel residue. This avoids assigning equal mass to different points of a tent.
+
+To count offsets, apply \(M\) and decompose \(M\mathbb{Z} ^{l}\) into its \(V\) classes modulo \(\mathbb{Z} ^{l}\). In each coordinate of a class a contracted interval contains zero or one representative and an enlarged interval one or two. Translation by a uniform threshold puts a specified fractional part in an arc of length \(2a_{0}\) with probability at most \(z=2a_{0}+\frac{2}{T}\), allowing both endpoints. Independence of the thresholds in this bounding count gives
+
+% Typst line 539
+\PaperDisplay{\mathbb{E}\left|\mathcal{E}_{\tau }^{- }\right|\ge {V\left(1- z\right)}^{l},\quad \mathbb{E}\left|\mathcal{E}_{\tau }^{+}\right|\le {V\left(1+z\right)}^{l}.}
+
+% Typst line 542
+\subsection{Normalisation without estimating a success rate}
+
+Let \(\varepsilon\) be the relevant tent residue bound. Each weight lies in \(\frac{1\pm \varepsilon }{V}\). Averaging the two counts gives
+
+% Typst line 544
+\PaperDisplay{\left(1- \varepsilon \right)\left(1- z\right)^{l}\le \left(2W_{1}\right)^{m}\operatorname{Pr}\left[\gamma =c\right]\le \left(1+\varepsilon \right)\left(1+z\right)^{l}.}
+
+For the scalar calculation \(W_{1}\) here means \(2^{3600}\). Take \(a_{0}=\eta\), \(T=2^{187}\) in the ring and \(a_{0}=a_{s}\), \(T=2^{192}\) for scalars. In both cases \(lz\) equals twice the corresponding rounding error bound of §§5 and 7. For a sum \(v<1\) of nonnegative errors, products of their lower factors are at least \(1- v\) and products of their upper factors are at most \(\frac{1}{1- v}\). Thus define
+
+% Typst line 546
+\PaperDisplay{v_{i}=\varepsilon _{i}+2d_{i},\quad u_{i}^{\prime }=\frac{v_{i}}{1- v_{i}},\quad i\in \left\{ r,s\right\} .}
+
+These bound the relative errors for each kept point. For rejections use \(32u_{r}^{\prime }\) and \(31u_{s}^{\prime }\), since \(\pi <\frac{32}{33}\) by integer powers and the scalar keep probability under censoring is \(\frac{31}{32}\).
+For a fixed good proposal the public success event is a set of kept values and rejection symbols. In particular neither range nor a secret numerical failure can prune that event further. For each successful path, at most eight ring and six scalar rejections occur. Summing the relative errors gives
+
+% Typst line 549
+\PaperDisplay{w_{0}=\left(16+8\cdot 32\right)u_{r}^{\prime }+\left(6+6\cdot 31\right)u_{s}^{\prime },\quad R_{0}=\left(1- w_{0}\right)^{- 2}.}
+
+Hence its likelihood relative to the uniform experiment is between \(1- w_{0}\) and \(\frac{1}{1- w_{0}}\). Sum over the same success set for every good key. Its uniform probability \(p_{0}\) is positive. Choose the very first two ring points to be the constant one. Both lie inside the keep box, have norm one, and form the first pair inspected. The identity \(\left(1,0\right)\) has size one. Six immediate scalar ones are inside their box and have gcd one. This successful path spends a single reservation and the lower likelihood bound preserves positivity. If \(p\left(k\right)\) is the actual late success probability for key \(k\), we have the exact expression
+
+% Typst line 551
+\PaperDisplay{\nu \left(k\right)=\mu \left(k\right)\frac{p\left(k\right)}{\sum _{j}\mu \left(j\right)p\left(j\right)},\quad \left(1- w_{0}\right)p_{0}\le p\left(k\right)\le \frac{p_{0}}{1- w_{0}}.}
+
+Indeed the event of reaching any fresh proposal depends only on earlier draws. For a good proposal all key-dependent early tests pass and it can start the late computation whenever there is a free reservation. The blinder pattern is independent of the proposal. The sum of the reach probabilities, including non-exhaustion of blinders, cancels in the conditional law. The bounds apply to numerator and denominator separately, proving the claim. \(\square\)
+
+This argument proves a relative guarantee even for keys of extremely small probability. It does not prove equality. It also explains why the threshold coins cannot simply be discarded from a malicious transcript proof. A stopping rule that selects a particular threshold can invalidate the grid average for that selection.
+
+\textbf{Reference distributions.} A seeded implementation may approximate the orthogonal test, reject during an internal solver or choose a different completion. Even in an independent proposal model with common proposal mass \(p\), acceptance sets \(A,\allowbreak{}B\) and coinciding full outputs on \(C\subseteq A\cap B\), the common mass guaranteed by this coupling is only \(\frac{p\left(C\right)}{\operatorname*{max}\left(p\left(A\right),p\left(B\right)\right)}\). This follows by summing the smaller of the two conditioned masses on each shared input. A separate comparison is needed to draw any conclusion for a particular implementation.
+
+% Typst line 560
+\section{Certificates and measured evidence}
+
+% Typst line 561
+\subsection{A compact support witness}
+
+Here is a certificate that \(\mu\) is well defined. It avoids an assumption about the acceptance probability of random keys. Work in \(\mathbb{Z} \left[Y\right]/\left(Y^{16}+1\right)\), embedded by \(Y=X^{32}\). Starting with the two lists \(\left(1\right),\allowbreak{}\left(1\right)\), repeat \(\left(a,b\right)\to \left(a\Vert b,a\Vert \left(- b\right)\right)\) four times, with \(\Vert\) denoting concatenation. Multiply both lists by 17 and change both constant terms to 16. Use the results for \(f,\allowbreak{}g\). The odd sums and the squared norm sum \(30\cdot 17^{2}+2\cdot 16^{2}=9182\) verify the proposal and norm conditions. The small-ring norms are
+
+\begin{center}20807314492703920765969199041, \newline{}
+  19871084939178594731558009953.\end{center}
+
+They are coprime and the first is prime to \(q\). In degree 512 each norm becomes its 32nd power. The following two coefficient rows are a canonical completion.
+
+\begin{center}\(F=\) (\ensuremath{-}20, 22, \ensuremath{-}59, 19, 22, 31, \ensuremath{-}4, \ensuremath{-}10, \ensuremath{-}33, 24, \ensuremath{-}20, 32, 64, \ensuremath{-}7, 10, 27) \newline{}
+  \(G=\) (16, 5, \ensuremath{-}8, 36, 39, 14, \ensuremath{-}21, \ensuremath{-}61, \ensuremath{-}16, 7, 31, \ensuremath{-}19, \ensuremath{-}21, 10, \ensuremath{-}41, 10)\end{center}
+
+To verify, reduce products by \(Y^{16}=- 1\). For each norm iterate \(b\left(Y\right)b\left(- Y\right)\) in the variable \(Y^{2}\) four times. For \(D\) retain the product \(J\) of the four negative-argument factors in the original variable. With \(H=DJ\) a positive integer, direct multiplication gives \(fG- gF=q\), \(2^{32}q^{2}J_{0}<72107278641426H\) and \(- H\le 2\left(\left(Ff^{\ast }+Gg^{\ast }\right)J\right)_{i}<H\) for every coefficient. Embedding leaves the constant term unchanged and inserts zeros between coefficients. The certificate script checks these identities with integers.
+
+% Typst line 574
+\subsection{Differential tests}
+
+At revision \texttt{0a10925} the T2 arithmetic port passed tests T0–T7 on the Mac mini. Six fixed proposal streams and six selected vector checks gave the same twelve output digests as the uniform-mask reference. One test deliberately moves the solution by a secret-basis multiple before correction. Another forces rejection by both optional hooks, which are excluded from the main theorem. For eight separate scalar inputs the limb implementation and direct integer formulas agreed on all 49 masks, including two inputs with a nontrivial common divisor. Both of those inputs were rejected.
+
+The additional comparison at \texttt{0a10925} uses the nonconstant \(D=2\left(64+X\right)\left(64+X^{\ast }\right)\). It constructs artificial numerators \(D\frac{k}{2}+j\) for a repeating coefficient pattern \(k=\left(- 1,0,1,\ldots \right)\) and \(j=- 1,\allowbreak{}0,\allowbreak{}1\). Both implementations agree with integer division using the exact adjugate, including both ties, the interior and both exterior regions. This checks rounding independently of the prevalence of near ties. It is not a distribution test.
+
+% Typst line 580
+\subsection{What the measurements cover}
+
+% Typst line 581
+\begin{PaperTable}{@{}P{0.31000000}P{0.17000000}P{0.22000000}P{0.30000000}@{}}{4}
+\toprule
+\textbf{Stage on six test streams} & \textbf{Calls} & \textbf{Products per call} & \textbf{Converted words per call} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stage on six test streams} & \textbf{Calls} & \textbf{Products per call} & \textbf{Converted words per call} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Ring mask & 20 & 6,\allowbreak{}656 & 2,\allowbreak{}561 \\
+Correction & 6 & 35,\allowbreak{}528 & 17,\allowbreak{}960 \\
+Scalar setup & 6 & 4,\allowbreak{}986 & 2,\allowbreak{}877 \\
+Scalar mask & 36 & 1,\allowbreak{}050 & 627 \\
+All stages & 57 starts & 894,\allowbreak{}212 total & 535,\allowbreak{}054 total \\
+\end{PaperTable}
+
+These runs measure arithmetic with simulated handles. The mean number of converted words is 89,\allowbreak{}176 per delivered key, rounded to the nearest word. The uniform-mask runs on the same six streams totalled 517,\allowbreak{}636. The change includes different numbers of draws. Only the fixed per-operation differences can be attributed directly to the new circuit. The per-enrolment bounds in §10 make no extrapolation from the six keys.
+
+At \texttt{bbdba86} the endpoint tests covered 96 scaled draws across both laws and 12 shifts including \(s=7187\), four full ring-mask comparisons for \(f=90+X,\allowbreak{}g=89\), exhaustion of the blinder counter, and a strict session. Controlled attempt outcomes exercised refusal at 16 grants, 4,\allowbreak{}112 starts, abort and the prohibition on second delivery. A negative control deleted checks. At \texttt{e9f6b2e} the exact solver passed a dense public degree-512 fixture with sum of solution norms 198,\allowbreak{}962,\allowbreak{}921,\allowbreak{}620. An independent schoolbook product checked the identity. None of this measures network security or throughput.
+
+At \texttt{cd6a47b} the two witnesses drove recovery with tapes forcing 68 kept ring zeros or 30 rejections. Both completions matched the independent integer calculation. A pair with a common factor three stopped before the ring search. These are deliberate branch tests. They give no frequency estimates.
+
+% Typst line 595
+\subsection{Reproduction}
+
+The standalone archive includes the sources, fixtures and a manifest. In its extracted root, with Python 3.12, NumPy 2.1.1, a C++17 compiler with strict binary64 arithmetic and assertions enabled, run
+
+\begin{CodeBlock}python\ manuscript/\allowbreak{}artifact.py\ --verify\\
+python\ manuscript/\allowbreak{}artifact.py\ --verify\ --fresh\end{CodeBlock}
+
+The first command checks the bundle. The second runs the suite from a new directory. It compares records and digests, excluding timing. In \texttt{experiments/\allowbreak{}}, \texttt{tent\_bounds.py} evaluates the joint budget, \texttt{proposal\_transfer.py} checks Appendix J, and \texttt{range\_verify.py} recomputes the estimates of Appendices AG–AN. This last check includes a second summation with the same plane and harmonic data. The guide maps each statement to its inputs and commands.
+
+The Lean 4.36.0 audit covers the kernel basis, canonical correction, fixed-threshold mask law and selected probability and security calculations. Two controls require rejection of an admitted proof and of a new axiom. Sections 12.5–12.7 give the scope.
+
+% Typst line 605
+\subsection{Scope of the machine-checked proof}
+
+The strongest arithmetic theorem connects the finite masks to the split correction. We state its interface in the notation of §§2 and 4–6. The archive guide gives the declaration names and library versions.
+
+\textbf{Inputs.} Fix \(f,\allowbreak{}g\in R\) satisfying the shortness and orthogonal tests of §2. Supply two inputs to the mask of §5. Each has integer vectors \(w_{1}\in {I\left(2^{26}\right)}^{n}\) and \(w_{2}\in {I\left(2^{104}\right)}^{n}\), and two vectors of rational thresholds in \(\left[0,1\right)\). Write \(\left(r_{i},\lambda _{i}\right)\) for the two resulting private pairs, \(\gamma _{i}=fr_{i}+g\lambda _{i}\) for their first projections, and give \(x,\allowbreak{}y\in R\) satisfying
+
+% Typst line 609
+\PaperDisplay{x\gamma _{1}+y\gamma _{2}=1,\quad \left\Vert x\right\Vert _{1}+\left\Vert y\right\Vert _{1}\le 2^{48}.}
+
+No distributional hypothesis on the supplied masks enters this implication. In particular these boxes contain all draws of the tent kernel.
+
+\textbf{Arithmetic conclusion.} Form the integer pair by §6, including all three reductions. Let \(C\) denote the integer correction and \(C_{P}\) the result of the split calculation in the field of §9. Write \(\pi _{P}\) for coefficientwise reduction modulo \(P\). The statement \texttt{finiteMaskFieldCompletion\_correct} gives
+
+% Typst line 613
+\PaperDisplay{C_{P}=\pi _{P\left(C\right)},\quad fC_{2}- gC_{1}=12289,\quad c\left(C_{1},C_{2}\right)\in \left[- \frac{1}{2},\frac{1}{2}\right)^{n},}
+
+with uniqueness of \(C\) among integer solutions in this cell. The result concerns the determinant and the canonical cell. The range predicate is still tested on the completion. Coprimality of the two integer resultants remains a separate predicate.
+
+% Typst line 616
+\begin{PaperTable}{@{}P{0.25000000}P{0.75000000}@{}}{2}
+\toprule
+\textbf{Step checked} & \textbf{Connection with the argument} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Step checked} & \textbf{Connection with the argument} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Masks and solve & The identity implies \(fR+gR=R\). The two floors in §5 give kernel coordinates bounded by \(2^{104}+4151\). The initial spectral bound is \(2^{170}\). \\
+Approximation & The final centre is bounded coefficientwise by \mbox{\(\frac{1}{2}+257\cdot 2^{- 154}\)}. This supplies the strict \(\frac{3}{2}\) premise of Theorem 2. \\
+Products & The prime certificate, roots of unity, twisted transforms and interpolation justify the split products. The successive tails have 22, 25, 27 and 28 digits. \\
+Final sign & The absolute bounds \(2^{264}\) and \(2^{301}\) cover the tail and final carries before division. The comparison uses the folded high quotient. Signed truncation and comparison act on centred representatives. \\
+\end{PaperTable}
+
+\textbf{Two statements.} The formula \texttt{splitFieldCompletion\_eq} assumes a generating pair, the two norm tests and the centre bound. It compares two algorithms on a supplied pair \(\left(F,G\right)\). The composed theorem above derives generation and the centre bound. It constructs \(\left(F,G\right)\) with the right determinant by the public identity and three reductions. The canonicality statement is about an integer solution, even though the last calculation returns field residues.
+
+\textbf{Boundary.} The field correction takes encodings of the exact norm-tower entries, the projection numerator and the 27-step reciprocal. Earlier circuits supplying those values are outside this refinement. The result verifies evaluation and interpolation maps. It does not certify the Python butterfly or table-generation loops, the implementation of the sign and truncation services, operation counts or privacy. The following subsection describes the separate probability checks.
+
+% Typst line 628
+\subsection{What the probability audit establishes}
+
+For each result we distinguish the implication checked in Lean from the work needed to apply it to the generator. Section 12.7 gives examples in detail. The guide names the declarations.
+
+% Typst line 631
+\begin{PaperTable}{@{}P{0.20000000}P{0.40000000}P{0.40000000}@{}}{3}
+\toprule
+\textbf{Claim} & \textbf{Checked in Lean} & \textbf{Supplied by the paper} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Claim} & \textbf{Checked in Lean} & \textbf{Supplied by the paper} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Proposal and acceptance & The signed weights and parity recurrence give total tape weight \(2^{16382}\). Event partitions and scalar inequalities give the endpoints of \hyperref[res:theorem-57]{Theorem 57} from the stated comparisons. & The actual four-test estimates, transfer inequalities, coprimality loss and Gaussian range bound \(\mathcal{D}\left(A\right)<0.020261\) in Appendices AA and AG–AN. \\
+Disclosure & The fixed-threshold identities of \hyperref[res:theorem-1]{Theorem 1}, the coset count, and a bound for the concrete censored ring law. & Finite rounding and averaging over thresholds, scalar error for the specified masks and charges along reachable histories. \\
+Recovery & Divisibility of signed combinations, the divisor bit, padded binary gcd and uniqueness for a correct selected branch. A finite product tape gives the exact conditional law. & The bounded private arithmetic, correctness at each cap and the correspondence between the finite model and the actual proposal, blinder and search tapes. \\
+Discard & Given \(\left|p\left(k\right)- p_{0}\right|\le H<p_{0}\), the two relative errors are at most \(2\frac{H}{p_{0}- H}\). & Derivation of the uniform \(H\) from the mask and search probabilities, hence the numerical conclusion of \hyperref[res:theorem-48]{Theorem 48}. \\
+Delivery & The separate-counter inequalities and rational endpoint substitutions in \hyperref[res:corollary-60]{Corollary 60}. & The probabilities of the three transitions and their bounds for one fresh, uninterrupted session. \\
+Simulation & A classical stopping inequality, coarse counter bounds, one-reservation key replacement and arithmetic of \hyperref[res:theorem-46]{Theorem 46}. & §3 transitions, independence, local errors, the Appendix AA input \(p_{E}>0.08739\), quantum instruments and online resources. \\
+\end{PaperTable}
+
+\textbf{Interpreting the security checks.} Let \(x\) be the sum of the lift, likelihood and rounding charges defined in Appendix AB. For the admissible, exact and recovery rows respectively, Lean checks \(2^{a}x^{b}<1\) for
+
+% Typst line 641
+\PaperDisplay{\left(a,b\right)=\left(3526,25\right),\quad \left(2827,20\right),\quad \left(3534,25\right).}
+
+The sum uses \(\frac{8739}{100000}\) in the scalar rounding term and \(8500\) for the conditional moment \(\alpha _{f}^{2}\). Appendix AB justifies both using \hyperref[res:theorem-43]{Theorem 43}. The power tests alone say nothing about how often a proposal reaches the corresponding command.
+
+\textbf{Numerical boundary.} The exponential estimates below do not verify the compiler, floating-point enclosures, quadrature data or the transfer to the canonical range event. Those depend on Appendices AG–AN.
+
+% Typst line 647
+\subsection{From fixed thresholds to a censored observation}
+
+The combined Lean 4.36.0 audit imports 66 proof modules. It checks 1,\allowbreak{}289 theorem objects and 485 definitions. Its name filter counts 471 public theorems, including auxiliary results. These counts measure declarations. The guide maps the statements below to the \texttt{LambeNext} and \texttt{LambeClosure} files.
+
+\textbf{The residue identity.} Take \(fu+gv=1\), shortness as in §2, a fixed \(\tau \in \left[0,1\right)^{1024}\) and the uniform first box of §4. In \texttt{manuscript\_fixed\_threshold\_discrete} the second input has arbitrary nonnegative extended-real weights independent of the first. For weights summing to one it gives exactly the point-mass identity of \hyperref[res:theorem-1]{Theorem 1}. The shift is derived using the inverse rows. Shortness gives the first margin 4151, and \texttt{ringMask\_cell\_card\_resultant} identifies the cell count with the positive resultant of the Gram element \(D\). There is a separate identity with count \(f^{2}+g^{2}\) for positive coprime scalar inputs and margin at least \(f+g\).
+
+\textbf{Which law is compared?} Use two independent second halves uniform on \({I\left(2^{103}\right)}^{512}\). For \(k\in C\) put \(p_{k}=\operatorname{Pr}\left[\gamma =k\mid \tau \right]\) and \(q_{k}=\left(2W_{1}\right)^{- 512}\). These are the masses of the kept outputs before any conditioning on a keep. The remaining outcome is a single reject symbol. At the same fixed threshold \texttt{manuscript\_ring\_censored\_error} proves
+
+% Typst line 653
+\PaperDisplay{\frac{1}{2}\left(\sum _{k\in C}\left|p_{k}- q_{k}\right|+\left|\sum _{k\in C}\left(p_{k}- q_{k}\right)\right|\right)\le \left(\sum _{k\in C}q_{k}\right)\left(\left(1+\frac{6083256}{2^{104}}\right)^{512}- 1\right)^{2}.}
+
+This uses a coset count for a half box and the Gram width estimate. It concerns exact rounding. Applying the result inside each reachable history, transferring to the finite arithmetic of §5 and analysing the late search still require the written proof.
+
+\textbf{Two probability calculations.} For an independent gate tape and a proposal tape with partial completion, \texttt{tapeRecovery\_exact} normalises the delivered mass under two failure transitions. The gate and acceptance weights must be positive, the failure masses nonnegative, their sum plus the one-step delivery mass at most one, and both counters and the fuel positive. For a single reservation with positive good mass \texttt{reservation\_key\_replacement} permits any continuation depending on a prefix tape and an optional key. On good inputs the same tape weights must apply to every key. The bad branch is unchanged. Establishing this independence for the comparison experiment is a step of §8.
+
+\textbf{What happens at a cap?} For positive operands below \(2^{m}\) with the first odd, \texttt{appendixK\_binary\_gcd} returns two copies of their gcd after \(2m\) padded steps. The divisor test uses an odd inverse modulo a power of two and a difference of signed floors. Given coprime resultants, \texttt{appendixK\_completion\_branches} identifies the selected output with the unique witness of §2. It assumes that the selected branch solves the equation and is canonical. The private solver, its widths and the conditions in which it takes over from the public routine still need Appendix K.
+
+\textbf{What is counted?} In \texttt{enrolment\_limits} the start count of a name equals its early failures plus its grants plus one for an outstanding or interrupted start before a grant. For 64 names this gives the limits 4,\allowbreak{}176 and 16. The counter model permits a retry after a grant. It abstracts away the tag and does not prove that the concrete protocol retries only on failure. Nor does it represent the public buffers or quantum observer.
+
+\textbf{What still has to be computed?} The rational exponential enclosure at endpoints up to 8 uses the degree-20 polynomial at \(\frac{x}{1024}\) and a tail branch below \(- 640\). The finite weighted sum takes supplied panel bounds. Given a covering inequality and the three upper charges of Appendix AN, Lean checks
+
+% Typst line 663
+\PaperDisplay{\frac{570033+1209492+18481410}{10^{9}}=0.020260935<0.020261.}
+
+This leaves \(\frac{65}{10^{9}}\) of slack. Neither the covering inequality for the actual range event nor those three numerical inputs is produced by this sum.
+
+% Typst line 667
+\section{Relation to prior work}
+
+% Typst line 668
+\subsection{Which computation is distributed?}
+
+Hough, Nguyen, Sandsbråten and Silde \href{https://eprint.iacr.org/2026/1854}{[2]} already give a dedicated NTRU distributed key generator. Their two-party construction in §4.1 forms \(h=h_{1}h_{2}\) and uses certified multiplicative-to-additive conversion to share \(f_{1}f_{2}\). It gives active security with abort. Their Theorem 4 establishes threshold encryption security under NTRU and RLWE assumptions with certified conversion. The product of two locally generated pairs has a product law. The shared denominator serves decryption. The additional task here is to complete a pair from §2, with its original conditioning, to a basis of determinant \(q\).
+
+% Typst line 671
+\begin{PaperTable}{@{}P{0.23000000}P{0.38000000}P{0.39000000}@{}}{3}
+\toprule
+\textbf{Construction} & \textbf{Key material and objective} & \textbf{Security or computational setting} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Construction} & \textbf{Key material and objective} & \textbf{Security or computational setting} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Hough et al. [2] & Product ratio and shares of the decryption secret & Two parties, static malicious corruption, certified conversion, abort \\
+Garg et al. [1] & Falcon signing with shared preparation data & Signing in an arithmetic hybrid, joint seeded KeyGen in Fig. 6 \\
+Kettle [3] & HAWK verification key and shared polynomials & Threshold signing with a one-shot key service \\
+Bendlin et al. [4] & Matrix lattice with shared gadget trapdoor & Statistical threshold protocols with robustness under their corruption bounds \\
+Pornin–Prest [6], Antrag [9] & Solving the equation, or choosing the input pair to control quality & Algorithms for a single generator \\
+This work & Ratio and private access to the canonical basis for §2 & Static corruption up to \(N- 1\), arithmetic hybrid with abort, explicitly bounded retries and disclosures \\
+\end{PaperTable}
+
+In Garg et al. \href{https://eprint.iacr.org/2026/1300}{[1]}, the ideal signing service includes trusted generation (p. 3). Theorem 2 concerns signing. Figure 6 (p. 19) evaluates KeyGen on the XOR of party seeds. In the measurements a trusted party distributes authenticated shares (p. 20). These are distinct comparisons. The public ratio law in §2 is separated even from an arbitrary deterministic function of a uniform 320-bit seed by Theorem 59. We supply neither their signing preparation data nor a matched performance comparison.
+
+In §2.6.1 of Kettle \href{https://eprint.iacr.org/2026/2288}{[3]}, Abou Haidar et al. identify the MPC solution of the NTRU equation as a difficulty in instantiating the key service. In a different algebraic setting Bendlin, Krehbiel and Peikert [4], §3 and Figure 1, already distribute trapdoors. Their adaptive threshold model and our static abort model have different goals.
+
+\textbf{Scope of the comparison.} The technical contributions assessed here are the disclosure law for the masked equation, exact recovery and stopped simulation for this key law, and a finite acceptance proof including canonical rounding. There is no claim of priority for distributed NTRU generation or threshold trapdoors in general.
+
+% Typst line 687
+\subsection{Which mathematics is inherited?}
+
+The Falcon specification’s NTRUGen and Reduce algorithms \href{https://falcon-sign.info/falcon.pdf}{[5]} motivate our target. Pornin and Prest’s Algorithms 3–4 \href{https://eprint.iacr.org/2019/015}{[6]} give field-norm descent and recursive solution. Pornin’s later analysis \href{https://eprint.iacr.org/2025/1239}{[7]} describes the adjoint quotient and Babai subtraction. We use those ideas on the public solver side and to define canonical completion. The level-eight scalar identity follows from conjugation. Our use of this familiar subfield is to obtain the reduced circuit and to select a signed boundary in private.
+
+The numerator and denominator update in §5 is analogous to the even-part recurrence in Bostan and Mori’s coefficient extraction \href{https://arxiv.org/abs/2008.08822}{[8]}, applied here in successive negacyclic quotient rings. This gives an exact orthogonal predicate and retains the intermediate factors needed by the correction. Methods based on sampling in a spectral annulus change the proposal itself. In particular the GoodPair procedure of Antrag \href{https://eprint.iacr.org/2023/1335}{[9]} precedes an NTRU solve. We keep the coefficient proposal and shape auxiliary masks.
+
+Sun, Espitau, Song, Han and Tibouchi [24], Algorithm 2 and Heuristic 1, pp. 12–13, also work with the sum and reciprocal sum of spectral masses. They update a Fourier coordinate by a Gibbs step, sample angles, apply inverse transforms and round. Their aim is to produce \(f,\allowbreak{}g\) at a target quality. Here these same two spectral statistics define \textbf{tests} on a fixed finite law. We use no mixing assumption. Appendix N computes a continuous diagnostic. Appendices O and AA bound the discrete probability jointly. We adapt one-sided interpolation from Carneiro and Littmann [25] and Carneiro and Gonçalves [45]. The new calculation combines a single-coordinate correction to the likelihood with a positive radial mixture over all shifted parity cosets.
+
+% Typst line 694
+\subsection{Fidelity to a mathematical key}
+
+Bros, Celi, Ciadoux and Perlner [12] distinguish several effects of numerical instability. Their §4.2.2 treats different key pairs from one seed, and §5.2 studies infinite-precision reference keys. The half-open convention in §2 fixes a particular representative for every accepted input. This lets us prove exact agreement of two integer circuits \textbf{on an input}. A statement about the random output also has to control which inputs survive, including failures of a public solver.
+
+De Almeida Braga, Fouque, Lachguel and Prest [13] put additional safeguards directly in key generation. In particular their Algorithm 2 tests bounds on Fourier coefficients and a hybrid norm. A restart on such a condition changes the set being conditioned on. None of those additional conditions enters our parent law. The ATMACA presentation [14], slides 10, 12 and 17, uses a dealer for Antrag keys and treats distributed generation as future work. Replacing that dealer would also require their annular law and the additional data for their signing sampler.
+
+% Typst line 699
+\subsection{The integer range calculation}
+
+An independent rounding model gives the comparison in Theorem 35, with an uncontrolled discrepancy for the actual proposal. A bound for a centred modular inverse alone has a different gap. An integer carry can move an initially small representative across the range threshold (Appendices AF and AO). Theorem 57 avoids both substitutions. It majorises a signed output, averages the zero mode and estimates the remaining modes while the inverse and transverse term still depend on the same input.
+
+Several tools have specific roles. The rational character estimate in Cochrane and Pinner [36] bounds local sums. Appendix S treats the higher prime powers used here. The heat trace bound of Letwin, Reis and Rothvoss [50] applies after the invariant-lattice argument of Lemma 70, related to [51]. Lemma 63 uses the Gaussian inequality of Chen, Dafnis and Paouris [52] to control mixed moments before transfer to the coefficient lattice. The choices of a majorant, a common extension of the inverse and a disjoint assignment of estimates to inputs across the frequency bands in Appendices AH–AN are needed to sum the errors for all 2,\allowbreak{}048 signed positions under the same proposal.
+
+% Typst line 705
+\subsection{Where the masking argument differs}
+
+Catalano, Gennaro and Halevi’s shared-modulus inversion \href{https://shaih.github.io/pubs/cgh00.pdf}{[10]} is a masking precedent for a different problem. Their basic protocol, pp. 5–6, randomises an integer multiple of a secret modulus by adding a multiple of a public exponent. Public extended gcd coefficients then act on secret shares. Here both polynomial inputs are hidden. An opening is the first projection of a rounded inverse image, and the kernel direction is an ideal lattice whose covolume depends on the key. The determinant in the rounding-cell count cancels this covolume. The finite-grid statement in §11 uses a further averaging argument over residue classes before conditioning on public success.
+
+Our distinctions concern the constructions cited here. They cannot exclude independent work or establish a priority date. The proposal is fully specified here. The implementation comparison uses the provisional Rust FN-DSA key generator at revision \texttt{0629bb118ebf} \href{https://github.com/pornin/rust-fn-dsa/tree/0629bb118ebf}{[11]} as the source of the table and test-vector lineage. It gives no claim of standards conformance.
+
+% Typst line 710
+\subsection{Counting points in a box}
+
+Davenport’s Lipschitz principle [15] concerns volume approximation by boundary and projection estimates. Weak admissibility in the box count of Technau and Widmer [16] excludes nonzero points in coordinate subspaces. An integral lattice of full rank and its dual contain axis vectors. Section 4 instead uses a tile and an independent convolution.
+
+% Typst line 713
+\subsection{Smoothing a secret modulus}
+
+Gentry, Peikert and Vaikuntanathan [21], Corollary 2.8, bound the statistical distance of a discrete Gaussian reduced modulo a sublattice. Debris-Alazard, Ducas, Resch and Tillich [22], Theorem 4.17, bound the distance to uniform on a real torus using Euclidean ball noise. These are precedents for smoothing by reduction modulo a lattice. Our input law is a sum of two bounded integer cubes. The quantity required by the rounding argument is a pointwise finite-quotient error for each admissible secret ideal, including each fixed public threshold. Theorem 1 transports this error to the censored observation.
+
+Squaring a centred density under convolution is an elementary finite-group calculation. The application here depends on identifying the exact quotient, translating the inner rounding offsets without a boundary term in the first coordinate and taking two modular cuts at a \textbf{secret} scale in the scalar case. A single cut after adding the two scalar inputs would instead return a uniform residue at the dyadic modulus. Appendix D explains how an incomplete period can affect the old comparison.
+
+Bendlin and Damgård [41], §4.3, hide a decryption error by adding interval noise. Asharov et al. [42], Lemma 1, isolate the comparison with a fixed shift. This also explains the interval bound of Appendix G. In Appendix W a uniform low word reduces every conditional shift of the high word to zero or one. Three unequal word lengths bring the worst squared Hellinger cost within a factor 1.01034 of the minimum for nonwrapping additive pads. Theorem 38a separates the underlying sine calculation from the earlier results in [43,\allowbreak{}44]. For integer lifts an error can persist even \textbf{after} averaging over keys at fixed ratio, as Appendix Z shows.
+
+% Typst line 721
+\subsection{What remains private}
+
+Damgård, Pastro, Smart and Zakarias [17] give the precedent for a global field authentication key and additive shares of tags. Rotaru and Wood [18] study mixed arithmetic and Boolean computation. Escudero et al. [19] develop extended doubly authenticated bits and their application to truncations and comparisons. Appendix G takes the correlated primitives as ideal. Its role here is to justify a particular accounting rule for conversions and interrupted openings. The joint projection of shares, order of disclosures and lifetime of a key all matter for that rule. We make no claim to a new means of generating authenticated correlations.
+
+\textbf{Rushing and preprocessing.} Two issues remain even with authenticated data. First, a corrupt party can delay its last contribution to a check. Appendix AD fixes an aggregate before the verifier discloses the missing term. This differs from batching openings under a common challenge [47]. Second, a finite sampler needs exact random bits or a rule for stopping without biasing the key. Appendix AE obtains a bit by two openings of a multiplication triple, choosing the second linear form after observing the product. The comparison with the root-selection methods in [47,\allowbreak{}49] concerns extraction from given correlations. It supplies no protocol to create those correlations.
+
+% Typst line 726
+\subsection{A fully private arithmetic baseline}
+
+A direct alternative already exists at the level of computability. Schoenmakers and Segers [20], §3, Protocol 1, give secure extended gcd for shared integers using a fixed sequence of division steps. Their §2 assumes passive corruption of a minority. Their theorem cannot simply be imported as a malicious implementation. The integer operation itself illustrates why an exact sampling baseline is available in our arithmetic hybrid.
+
+Indeed write \(a=\operatorname{N}\left(f\right),\allowbreak{}b=\operatorname{N}\left(g\right)\) and \(fJ_{f}=a,\allowbreak{}gJ_{g}=b\). With integer Bézout coefficients \(ua+vb=1\), the pair \(\left(- qvJ_{g},quJ_{f}\right)\) solves the NTRU equation. All these maps, including the test for gcd one, can be evaluated by finite Boolean circuits on the bounded inputs. Reduce by the rational quotient using an integer adjugate for \(D\), with ties as in §6. Check the five predicates. Invalid inputs can use fixed dummy operands in any otherwise undefined division.
+
+For \(t\) independent proposal tapes privately select the first passing key, returning a failure symbol if none passes. If the probability of passing on one tape is \(p_{g}\), then the probability of returning a given key \(k\) is exactly
+
+% Typst line 732
+\PaperDisplay{\sum _{j=1}^{t}\left(1- p_{g}\right)^{j- 1}p_{g}\mu \left(k\right)=\left(1- \left(1- p_{g}\right)^{t}\right)\mu \left(k\right).}
+
+This is an elementary exact conditional benchmark. An output failure flag is a different specification from guaranteed output on a fixed number of fair bits in Appendix H.
+
+The benchmark keeps the entire private integer solver. T2 exposes a masked equation and pays a distributional error to avoid that private extended gcd. Appendix K uses private recovery only on exhaustion, with a bound on its frequency. A fair performance comparison would require matched security, abort interface and acceptance conditions, and full costs for the private integer operations. No such comparison is implied by the conversion count.
+
+\textbf{What is machine-checked?} Hwang [56] studies emulated floating-point operations in Falcon and their use in the signing transform. Dao’s VCVio module [57] implements a field-norm solver in Lean. Our arithmetic proof follows the integer equations of a masked solve, including the prescribed rounding convention. It takes the public identity and size check as premises. It verifies neither a floating-point implementation nor a hardware execution trace.
+
+% Typst line 740
+\section{Limits and open problems}
+
+% Typst line 741
+\subsection{What the construction establishes}
+
+\textbf{Key generation.} The parties jointly obtain a public ratio and private handles for a canonical NTRU basis. The recovery protocol has an exact conditional key law. Neither claim needs a GRACE construction, a signing oracle or a hardness assumption. For this parent law, \hyperref[res:theorem-59]{Theorem 59} gives public min-entropy above 3,\allowbreak{}798 bits. Statistical separation from a short-seed generator does not by itself imply any computational hardness. Appendix I states separate interface requirements for a search reduction.
+
+\textbf{Malicious execution.} The proof assumes static corruption, classical interfaces, abort and irrevocable limits on sessions and reservations. It allows interruptions and selection after reveal. The reference program computes in the clear. It cannot enforce enrolment across machines. Adaptive compromise, rollback, secret-dependent timing and other side channels are outside the model.
+
+\textbf{Composition.} \hyperref[res:theorem-53]{Theorem 53} still assumes authenticated triples and key shares, agreed communication, permanent retirement on the prescribed schedule and ideal controllers. A network implementation needs a separate emulation proof covering setup, hidden openings and every residual term in §10. Signing security and deployment performance remain open. These are prerequisites for stronger applications, independent of the key-generation theorem.
+
+% Typst line 748
+\subsection{Optional mathematical questions}
+
+\hyperref[res:theorem-43]{Theorems 43} and \hyperref[res:theorem-57]{57} give \(0.08675<\operatorname{Pr}_{T\left[H\right]}<0.09912\) for the four tests and \(0.06401<p_{g}<0.09912\) for the five. The following refinements are open. None is used in the main theorem.
+
+\begin{enumerate}
+\item \textbf{Crossings.} On the four-test set \(H\), let \(B_{128}\) be the probability mass of actual range failure when both centred representatives have magnitude below 128 (Appendix AF). The original question is whether \(B_{128}<0.00415\). Even \(B_{128}\le 0.008547\) would suffice for an alternate proof of \(p_{g}>\frac{1}{16}\). \hyperref[res:theorem-57]{Theorem 57} proves this acceptance threshold by bounding total loss. \hyperref[res:proposition-94]{Proposition 94} limits one auxiliary estimate. The five witnesses and the retrospective test of Appendix AO give no deterministic upper bound at either target.
+\item \textbf{Late failure.} The mass \(p_{b}\) of early passes failing a later mathematical predicate is below 0.023736. A bound below 0.02 would improve some sufficient conditions in Appendix M. It is unnecessary for the delivery intervals of \hyperref[res:corollary-60]{Corollary 60}. The one-sided discrepancy bounds \(\varepsilon \le 2^{- 18}\) and \(\varepsilon \le 2^{- 17}\) of \hyperref[res:theorem-35]{Theorem 35} remain unproved.
+\item \textbf{Independent arithmetic.} Appendix AL states the rounding assumptions used in the computer-assisted proof. Two summations share inputs. A separate integer-only reconstruction of the floating-point tables would reduce reliance on those assumptions. The optional Lean check proves selected lemmas under the hypotheses given in the artifact guide. It does not verify the full analytic proof or a network implementation.
+\end{enumerate}
+
+The table below collects the bounds by observable. The distinction between an unconditional event and an event conditioned on delivery is essential.
+
+% Typst line 757
+\subsection*{How to read the error bounds}
+
+For one enrolment with §3’s caps, \hyperref[res:theorem-36]{Theorem 36} gives \(2^{- 140.10}\) for any admissible solver and \(2^{- 140.47}\) for the exact solver without estimating acceptance. \textbf{All refined interaction and online totals below} use \(p_{E}>0.08739\) from Appendix AA. Delivery also uses AG–AN. Paired bounds give discard first. The search reduction requires Appendix I’s continuation rules.
+
+% Typst line 760
+\begin{PaperTable}{@{}P{0.31000000}P{0.29000000}P{0.40000000}@{}}{3}
+\toprule
+\textbf{Observable} & \textbf{Bound} & \textbf{Required model} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Observable} & \textbf{Bound} & \textbf{Required model} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Honest delivered key & Exact conditional law & Appendix K with recovery, one honest session \\
+Honest delivered key & Relative excess below \(2^{- 171}\) & Discard, exact solver, either ratio at every key \\
+Honest delivery & Above 0.98597 & One uninterrupted session with fresh counters, exact solver \\
+Key or failure & Variation below \(2^{- 173}\) & Same delivery probability, one honest session, exact solver \\
+Whole interaction & \(2^{- 141.35}\), \(2^{- 141.36}\) & §3 reservations, exact solver, arithmetic hybrid \\
+Whole interaction & Gap below \(2^{- 141.04}\) & §3 arithmetic hybrid, any admissible public routine \\
+Eligible one-key search & \(16\) times base plus \(\varepsilon _{\text{int}}\) & Appendix I interface, bounded blinder trials \\
+Online view & Gap below \(2^{- 125.20}\) & Appendix G ideal resources, interval pads, strict profile \\
+Online view & Gap below \(2^{- 141.02}\) & Same ideal resources, three equal widths, strict profile \\
+Online view & \(2^{- 141.34}\), \(2^{- 141.35}\) & Same with widths \(k- 2,\allowbreak{}k- 2,\allowbreak{}k- 1\), \hyperref[res:theorem-46]{Theorem 46} \\
+Online view & \(2^{- 141.35}\), \(2^{- 141.36}\) & Prime-field triples, serial checks, agreed channel and controllers, \hyperref[res:theorem-53]{Theorem 53} \\
+\end{PaperTable}
+
+\textbf{A caller who filters.} Fix any observable event \(A\), for example delivery in a particular session. If the two probabilities of \(A\) are \(u,\allowbreak{}v>0\) and the experiment gap is at most \(\varepsilon\), a test conditioned on \(A\) can have gap up to \(\operatorname*{min}\left(1,\frac{\varepsilon }{\operatorname*{max}\left(u,v\right)}\right)\). Indeed let \(u\ge v\), exchange the experiments if necessary and complement the test on \(A\) so its first conditional probability \(a\) is at least its second \(b\). Then \(u\left(a- b\right)\le ua- vb\le \varepsilon\) by applying the original bound to joint success. The argument works for a final measurement after a classical flag. There is no positive uniform lower bound on malicious delivery.
+
+\textbf{Selection among draws.} For a fixed set \(S\) of public ratios, consider a caller retaining one delivery or returning failure. Presample a private list of 16 independent ideal keys and consume an entry only for each sampled grant, in reservation order. The event of retaining a member of \(S\) requires a hit on this list. Thus its probability in a model with gap \(\varepsilon\) is at most
+
+% Typst line 778
+\PaperDisplay{1- \left(1- \mu _{h}\left(S\right)\right)^{16}+\varepsilon .}
+
+A simpler bound is \(16\mu _{h}\left(S\right)+\varepsilon\), with \(\mu _{h}\) the public marginal of \(\mu\). The additive error is paid once. In particular a fixed list of \(2^{384}\) ratios accounts for probability less than \(2^{- 1417}+\varepsilon\) by \hyperref[res:theorem-40]{Theorem 40}. This conclusion uses the list's independence of the current draw. For a list chosen after seeing the ratio there is no such bound.
+
+An observer allowed to stop after reveal can let delivery proceed only when the ratio belongs to \(S\). Conditional on a delivery that observer can therefore obtain a law entirely supported on \(S\). Exactness in the first row is a statement about \textbf{honest} control flow. Appendix Z gives a separate lower bound even for that case, comparing the public record with an independent ratio.
+

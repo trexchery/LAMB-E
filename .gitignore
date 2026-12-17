@@ -1,0 +1,8 @@
+.tools/
+*.aux
+*.log
+*.out
+*.toc
+__pycache__/
+*.pyc
+release-assets/

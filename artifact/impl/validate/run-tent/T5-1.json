@@ -1,0 +1,1 @@
+{"task": "T5", "seed": 1, "secs": 85.50681805610657, "bound_violation": null, "audit": [], "ok": true, "problems": [], "h1_opened": 3, "h1_zero": 1, "h2_opened": 2, "h2_zero": 1, "attempts": 12, "variant": "LAMB-E", "code_version": "278e2022f2cf"}

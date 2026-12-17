@@ -1,0 +1,95 @@
+# params121: command: python params121.py   (formulas and the port's measured counts; no randomness)
+# budget: 2 M (delta_flood + delta_fp) + M delta_ABB <= 2^-121 at M = 64 (annulus part 07 section 5); p_s = 3819 unless stated; mask caps 16 + 8 ring, 6 + 6 scalar (03 3.2)
+
+== P1 self-check: E9's needs and E10's statistical quantities at p = 144, W2 = 2^104, kappa = 80
+  E9: 32 of 32 rows reproduce (bound to 0.006 bit, needs exactly), the S11 split among them: 2^288.61, needs 370 of 383
+  E10: theta 2^-80.96, rho - 1 2^-61.14 (ring 2^-61.91, scalar 2^-62.42), eta_2 2^-101.00, delta_mask 2^-91.00, delta_mask^s 2^-105.41 (E10 rounds it to 2^-105), delta_fp 2^-85.38, delta_flood 2^-70.42
+
+== P2 LAMB-E per key: the port's LAMB counts (E10's occurrence model) + S8x on each of the 1.0236 attempts that reach S8 (T4) + the layout
+  LAMB (port): mult 103961, trunc 33278, cmp 21387, AND-equiv 7957326, masked openings 58381
+  S8x per run (port, T4): mult 87196, trunc 142452, cmp 1024, masked openings 143476
+  layout T  s11=5 (p = 187): mult  193215  trunc  179092  cmp  22435  masked openings  205243 (2^17.647)  AND-equiv 2.76e+07
+  layout S2 s11=5 (p = 187, k = 89): mult  206841  trunc  206344  cmp  22435  masked openings  232496 (2^17.827)  AND-equiv 2.88e+07
+  layout S3 s11=5 (p = 187, k = 59): mult  220467  trunc  233597  cmp  22435  masked openings  259748 (2^17.987)  AND-equiv 3e+07
+  layout S2 s11=4 (p = 187, k = 89): mult  206972  trunc  206442  cmp  22435  masked openings  232594 (2^17.827)  AND-equiv 2.88e+07
+  layout S3 s11=4 (p = 187, k = 59): mult  220598  trunc  233695  cmp  22435  masked openings  259846 (2^17.987)  AND-equiv 3e+07
+
+== P3 smallest prime per configuration (p <= 190, Lemma R); charge 2 M delta (part 07) and, for comparison, M delta (Proposition 1C)
+  W2     layout s11   | 2 M delta: p, kappa, prime, budget, binding line   | M delta: p, kappa, prime
+  2^104  T      5     | p 186, kappa 147, prime 517, 2^-121.05, E_j (2^p - D E_j)        | p 185, kappa 147, prime 515
+  2^104  S2     5     | p 187, kappa 146, prime 455, 2^-121.27, E Y                      | p 186, kappa 146, prime 454
+  2^104  S2     4     | p 187, kappa 146, prime 455, 2^-121.27, E Y                      | p 186, kappa 146, prime 454
+  2^104  S3     5     | p 187, kappa 146, prime 455, 2^-121.18, E Y                      | p 186, kappa 146, prime 454
+  2^104  S3     4     | p 187, kappa 146, prime 455, 2^-121.18, E Y                      | p 186, kappa 146, prime 454
+  2^88   T      5     | p 186, kappa 147, prime 517, 2^-121.05, E_j (2^p - D E_j)        | p 185, kappa 147, prime 515
+  2^88   S2     5     | p 187, kappa 146, prime 439, 2^-121.27, E Y                      | p 186, kappa 146, prime 438
+  2^88   S2     4     | p 187, kappa 146, prime 439, 2^-121.27, E Y                      | p 186, kappa 146, prime 438
+  2^88   S3     5     | p 187, kappa 146, prime 439, 2^-121.18, E Y                      | p 186, kappa 146, prime 438
+  2^88   S3     4     | p 187, kappa 146, prime 439, 2^-121.18, E Y                      | p 186, kappa 146, prime 438
+  2^72   T      5     | p 186, kappa 147, prime 517, 2^-121.05, E_j (2^p - D E_j)        | p 185, kappa 147, prime 515
+  2^72   S2     5     | p 190, kappa 145, prime 436, 2^-121.09, S11 norm tower, level 5  | p 190, kappa 145, prime 436
+  2^72   S2     4     | p 187, kappa 146, prime 429, 2^-121.27, E_j r_top + carry, trunc | p 185, kappa 147, prime 427
+  2^72   S3     5     | p 190, kappa 146, prime 437, 2^-121.87, S11 norm tower, level 5  | p 190, kappa 146, prime 437
+  2^72   S3     4     | p 187, kappa 146, prime 423, 2^-121.18, E Y                      | p 186, kappa 146, prime 422
+  2^64   T      5     | p 186, kappa 147, prime 517, 2^-121.05, E_j (2^p - D E_j)        | p 185, kappa 147, prime 515
+  2^64   S2     5     | p 190, kappa 145, prime 436, 2^-121.09, S11 norm tower, level 5  | p 190, kappa 145, prime 436
+  2^64   S2     4     | p 187, kappa 146, prime 429, 2^-121.27, E_j r_top + carry, trunc | p 185, kappa 147, prime 427
+  2^64   S3     5     | p 190, kappa 146, prime 437, 2^-121.87, S11 norm tower, level 5  | p 190, kappa 146, prime 437
+  2^64   S3     4     | p 187, kappa 146, prime 420, 2^-121.18, E num, pass 2            | p 186, kappa 146, prime 419
+
+== P4 smallest prime at W2 = 2^104, layout S2: 455 bits (p 187, kappa 146, total 2^-121.27). The MPC stream's prime family P = H^2 - c H + 1, H = 2^(L/2), has L even: L = 456, P = (2^228 - 31) 2^228 + 1 (Proth, witness 7), 455 usable bits
+== P4 recommended set: LAMB-E, W2 = 2^104, layout S2 (Newton residual in two limbs), S11 split after level 5, the (p, kappa) with the largest margin inside L = 456
+  p 187, T_N 27, k 89, kappa 147, W1 2^26, W2 2^104, beta_max 4151, X_max 2^48, t_1 64, mask caps 16 + 8 ring, 6 + 6 scalar, p_s 3819, T_s 12, grid 2^-192, flooding m_j < 2^(41 + kappa)/q (175 bits), m'_j < 2^(54 + kappa)/q (188 bits)
+  field: largest need 455 usable bits (E Y), inside the 455 usable bits of P
+    E Y                                                  S5           2^ 306.88  needs 455
+    E num', pass 1                                       S8           2^ 292.45  needs 441
+    S11 norm tower, level 5 (then split)                 S11          2^ 288.61  needs 437
+    E_j r_0, truncated by k                              S4           2^ 280.87  needs 429
+    E_j r_top + carry, truncated by p - k                S4           2^ 280.87  needs 429
+    E num, pass 2                                        S8           2^ 271.78  needs 420
+    one coefficient of a limb convolution                S4, S8x, S11 2^ 263.00  needs 412
+    E (Y - D x1)                                         S5           2^ 213.90  needs 362
+  terms per enrolment: ring masks 2^-122.38, scalar masks 2^-136.79, flooding 2^-130.42, delta_ABB 2^-123.17; total 2^-121.72 (budget 2^-121, margin 0.72 bit)
+  per session: eta_2 2^-145.00, delta_mask 2^-135.00, delta_mask^s 2^-148.41, delta_fp 2^-129.38, delta_flood 2^-137.42, N_open 232496 (2^17.827), delta_ABB 2^-129.17
+  multiplicative (Proposition 1C): rho - 1 2^-61.14, rho^64 - 1 2^-55.14, cost 64 log2 rho = 3.6e-17 bit
+  with Proposition 1C's M delta instead of 2 M delta: total 2^-122.27
+  the total is an estimate through N_open: the budget holds for N_open <= 644531, 2.77 times the estimate
+  cost per key: mult 206841, trunc 206344, cmp 22435, masked openings 232496, AND-equivalents (E10 model) 2.88e+07; field multiplications on mpc-security's Boolean engine 6.61e+10 AND gates (319653 per multiplication at L = 456, measured); MASCOT 95 GB
+
+== P5 the alternatives, with the MPC cost per key (field multiplications x AND gates per multiplication; MASCOT communication)
+  configuration          p      kappa  prime  L     binding line                   mult/key   N_open    AND/mult     AND/key      MASCOT   rho - 1 per session (total variation)
+  W2 2^104, S2, s11=5    187    146    455    456   E Y                            206841     2^17.83   319653       6.61e+10     95 GB    2^-61.1   (+0.0% AND)
+  W2 2^104, T (today)    186    147    517    518   E_j (2^p - D E_j)              193215     2^17.65   393140*      7.6e+10      113 GB   2^-61.1   (+14.9% AND)
+  W2 2^88, S2, s11=5     187    146    439    440   E Y                            206841     2^17.83   301643*      6.24e+10     89 GB    2^-45.9   (-5.6% AND)
+  W2 2^72, S2, s11=5     190    145    436    436   S11 norm tower, level 5 (then  206841     2^17.83   297201*      6.15e+10     87 GB    2^-29.9   (-7.0% AND)
+  W2 2^72, S2, s11=4     187    146    429    430   E_j r_top + carry, truncated b 206972     2^17.83   290585*      6.01e+10     85 GB    2^-29.9   (-9.0% AND)
+  W2 2^72, S3, s11=4     187    146    423    424   E Y                            220598     2^17.99   284024*      6.27e+10     88 GB    2^-29.9   (-5.2% AND)
+  (* interpolated through mpc-security's three measured points: an estimate)
+
+== P6 total-variation reading (Theorems 13 and 15 per session, no Proposition 1C): M((rho - 1) + delta) + M delta_ABB, scalar kernel box theta_s = 2^-160
+  W2 2^104: M (rho - 1) = 2^-55.91 (ring 2^-55.91, scalar 2^-144.42)
+  W2 2^150: M (rho - 1) = 2^-101.91 (ring 2^-101.91, scalar 2^-144.42)
+  W2 2^171: M (rho - 1) = 2^-122.91 (ring 2^-122.91, scalar 2^-144.42)
+  W2 2^172: M (rho - 1) = 2^-123.91 (ring 2^-123.91, scalar 2^-144.42)
+  W2 2^170, layout S2, charge M delta  : inside Lemma R (p <= 190): none; past it: p 199, kappa 147, prime 534 (E Y)
+  W2 2^170, layout S2, charge 2 M delta: inside Lemma R (p <= 190): none; past it: p 199, kappa 147, prime 534 (E Y)
+  W2 2^171, layout S2, charge M delta  : inside Lemma R (p <= 190): none; past it: p 199, kappa 146, prime 534 (E Y)
+  W2 2^171, layout S2, charge 2 M delta: inside Lemma R (p <= 190): none; past it: p 200, kappa 146, prime 535 (E Y)
+  W2 2^170, layout T , charge M delta  : inside Lemma R (p <= 190): none; past it: p 199, kappa 147, prime 543 (E_j (2^p - D E_j))
+  W2 2^170, layout T , charge 2 M delta: inside Lemma R (p <= 190): none; past it: p 199, kappa 147, prime 543 (E_j (2^p - D E_j))
+  W2 2^171, layout T , charge M delta  : inside Lemma R (p <= 190): none; past it: p 199, kappa 146, prime 542 (E_j (2^p - D E_j))
+  W2 2^171, layout T , charge 2 M delta: inside Lemma R (p <= 190): none; past it: p 199, kappa 147, prime 543 (E_j (2^p - D E_j))
+
+== P7 comparison with annulus part 07 section 5 (3e700ae) and annulus review 08 (23e474b)
+  today's layout, W2 2^104, best split, LAMB-E count: this script p 186, kappa 147, prime 517; part 07 and review 08: 517
+  E Y line alone with T's count (as part 07 counts the split): prime 455 (p 186, kappa 147); part 07 and review 08: 455
+  S2 with its own lines and openings counted: prime 455 (p 187, kappa 146)
+  W2 2^72, split layout: review 08 O1 gives 423 (E Y); with the S11 split line counted, S2 gives 436 and needs s11=4 for 429; S3 with s11=4 gives 423
+
+== P8 conditional (mpc-security rows 6-8, not relied on): no kappa headroom in the field lines
+  layout T  at p = 187: largest need without kappa 371 (E_j (2^p - D E_j)): inside today's 383 usable bits; field multiplications 193215 x 241689 (L = 384, measured) = 4.67e+10 AND gates per key
+  layout S2 at p = 187: largest need without kappa 308 (E Y): inside today's 383 usable bits; field multiplications 206841 x 241689 (L = 384, measured) = 5e+10 AND gates per key
+  the flooding of S2 and S12 still needs kappa (it opens values): delta_flood(147) = 2^-137.42 per session
+
+checks: 60, failed 0
+=== params121: ALL CHECKS PASS ===

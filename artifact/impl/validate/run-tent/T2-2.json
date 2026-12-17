@@ -1,0 +1,1 @@
+{"task": "T2", "seed": 2, "secs": 50.145320892333984, "bound_violation": null, "audit": [], "ok": true, "digest": "8247d57762a812b840ff794f148be537bcb06f738ea6e89f6d7464e0f33569c4", "expected": "8247d57762a812b840ff794f148be537bcb06f738ea6e89f6d7464e0f33569c4", "events": [], "attempts": 19, "variant": "LAMB-E", "s8x": [18], "code_version": "278e2022f2cf"}

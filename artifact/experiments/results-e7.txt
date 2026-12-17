@@ -1,0 +1,136 @@
+# E7: command: python e7_reference_kat.py --seeds 100 --workers 6 --out results-e7.txt   (python 3.12.1)
+# vectors: kat_kg512.txt (reference commit 0629bb118ebf); no reference code is run
+seed test0  MATCH at accepted key 1: reference rejected 1 earlier key(s) | 23 candidates, solve-stage #12 ACCEPT ortho 16559.3 max|F,G| 77 tie 4.73e-04 Dmin 1295.4; #23 ACCEPT ortho 16687.7 max|F,G| 81 tie 7.74e-04 Dmin 863.9 | 4s
+seed test1  MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 16195.4 max|F,G| 91 tie 1.67e-03 Dmin 1057.9 | 1s
+seed test2  MATCH first accepted key | 19 candidates, solve-stage #19 ACCEPT ortho 16115.7 max|F,G| 108 tie 1.68e-03 Dmin 638.8 | 2s
+seed test3  MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 15644.3 max|F,G| 82 tie 4.73e-04 Dmin 1226.1 | 1s
+seed test4  MATCH at accepted key 1: reference rejected 1 earlier key(s) | 13 candidates, solve-stage #7 ACCEPT ortho 15763.0 max|F,G| 76 tie 6.34e-04 Dmin 1878.9; #13 ACCEPT ortho 16640.1 max|F,G| 99 tie 3.20e-03 Dmin 706.8 | 4s
+seed test5  MATCH first accepted key | 23 candidates, solve-stage #23 ACCEPT ortho 16490.9 max|F,G| 94 tie 7.29e-04 Dmin 698.6 | 1s
+seed test6  MATCH first accepted key | 12 candidates, solve-stage #12 ACCEPT ortho 16525.3 max|F,G| 93 tie 5.60e-04 Dmin 947.7 | 1s
+seed test7  MATCH at accepted key 1: reference rejected 1 earlier key(s) | 3 candidates, solve-stage #1 ACCEPT ortho 15785.1 max|F,G| 92 tie 2.94e-03 Dmin 907.5; #3 ACCEPT ortho 15388.3 max|F,G| 77 tie 2.17e-05 Dmin 782.5 | 5s
+seed test8  MATCH first accepted key | 27 candidates, solve-stage #27 ACCEPT ortho 15644.4 max|F,G| 102 tie 1.28e-03 Dmin 852.0 | 3s
+seed test9  MATCH first accepted key | 10 candidates, solve-stage #10 ACCEPT ortho 15545.4 max|F,G| 81 tie 3.02e-04 Dmin 1091.6 | 2s
+seed test10 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 15945.7 max|F,G| 80 tie 1.06e-03 Dmin 1214.0 | 2s
+seed test11 MATCH first accepted key | 26 candidates, solve-stage #26 ACCEPT ortho 15700.0 max|F,G| 102 tie 1.04e-03 Dmin 1348.3 | 3s
+seed test12 MATCH first accepted key | 5 candidates, solve-stage #5 ACCEPT ortho 16673.7 max|F,G| 98 tie 2.79e-03 Dmin 808.3 | 2s
+seed test13 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 14930.5 max|F,G| 94 tie 1.52e-03 Dmin 1897.9 | 2s
+seed test14 MATCH first accepted key | 7 candidates, solve-stage #7 ACCEPT ortho 16205.1 max|F,G| 82 tie 6.44e-04 Dmin 804.1 | 2s
+seed test15 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 28 candidates, solve-stage #5 ACCEPT ortho 16628.5 max|F,G| 106 tie 8.97e-04 Dmin 1120.1; #28 ACCEPT ortho 15582.8 max|F,G| 95 tie 1.29e-03 Dmin 1125.4 | 6s
+seed test16 MATCH first accepted key | 17 candidates, solve-stage #17 ACCEPT ortho 16375.7 max|F,G| 105 tie 1.13e-03 Dmin 852.7 | 2s
+seed test17 MATCH first accepted key | 57 candidates, solve-stage #57 ACCEPT ortho 16482.0 max|F,G| 86 tie 9.21e-05 Dmin 907.9 | 2s
+seed test18 MATCH first accepted key | 9 candidates, solve-stage #9 ACCEPT ortho 16178.3 max|F,G| 85 tie 5.23e-04 Dmin 1036.7 | 3s
+seed test19 MATCH first accepted key | 3 candidates, solve-stage #3 ACCEPT ortho 16586.7 max|F,G| 89 tie 1.60e-03 Dmin 860.5 | 2s
+seed test20 MATCH first accepted key | 16 candidates, solve-stage #16 ACCEPT ortho 16378.8 max|F,G| 88 tie 2.60e-03 Dmin 1531.7 | 4s
+seed test21 MATCH first accepted key | 34 candidates, solve-stage #34 ACCEPT ortho 15483.9 max|F,G| 84 tie 2.89e-04 Dmin 1470.5 | 3s
+seed test22 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 19 candidates, solve-stage #2 ACCEPT ortho 16008.0 max|F,G| 74 tie 1.94e-04 Dmin 1095.6; #19 ACCEPT ortho 16718.3 max|F,G| 89 tie 5.89e-04 Dmin 482.9 | 6s
+seed test23 MATCH first accepted key | 5 candidates, solve-stage #5 ACCEPT ortho 16261.4 max|F,G| 84 tie 2.97e-03 Dmin 1074.7 | 2s
+seed test24 MATCH first accepted key | 16 candidates, solve-stage #16 ACCEPT ortho 15549.9 max|F,G| 81 tie 1.12e-03 Dmin 1572.7 | 2s
+seed test25 MATCH first accepted key | 14 candidates, solve-stage #14 ACCEPT ortho 15090.4 max|F,G| 107 tie 3.79e-04 Dmin 1288.3 | 4s
+seed test26 MATCH first accepted key | 8 candidates, solve-stage #8 ACCEPT ortho 15655.7 max|F,G| 94 tie 6.44e-04 Dmin 790.8 | 2s
+seed test27 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 15943.6 max|F,G| 81 tie 1.89e-03 Dmin 1192.2 | 3s
+seed test28 MATCH first accepted key | 2 candidates, solve-stage #2 ACCEPT ortho 16576.3 max|F,G| 90 tie 1.58e-04 Dmin 1068.9 | 2s
+seed test29 MATCH first accepted key | 2 candidates, solve-stage #2 ACCEPT ortho 16051.5 max|F,G| 82 tie 1.57e-03 Dmin 1545.8 | 2s
+seed test30 MATCH first accepted key | 10 candidates, solve-stage #10 ACCEPT ortho 15971.6 max|F,G| 75 tie 1.25e-03 Dmin 1445.0 | 2s
+seed test31 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 16108.6 max|F,G| 76 tie 7.16e-05 Dmin 1157.8 | 3s
+seed test32 MATCH first accepted key | 7 candidates, solve-stage #7 ACCEPT ortho 15207.5 max|F,G| 84 tie 1.35e-03 Dmin 1681.9 | 4s
+seed test33 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 16597.2 max|F,G| 85 tie 6.40e-04 Dmin 840.0 | 4s
+seed test34 MATCH first accepted key | 2 candidates, solve-stage #2 ACCEPT ortho 16129.6 max|F,G| 92 tie 4.72e-03 Dmin 1502.8 | 2s
+seed test35 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 20 candidates, solve-stage #11 ACCEPT ortho 16643.5 max|F,G| 82 tie 5.42e-03 Dmin 680.4; #20 ACCEPT ortho 16642.6 max|F,G| 87 tie 1.82e-03 Dmin 663.9 | 6s
+seed test36 MATCH first accepted key | 9 candidates, solve-stage #9 ACCEPT ortho 16732.5 max|F,G| 102 tie 2.27e-04 Dmin 393.9 | 3s
+seed test37 MATCH first accepted key | 5 candidates, solve-stage #5 ACCEPT ortho 15786.4 max|F,G| 89 tie 7.43e-04 Dmin 878.9 | 4s
+seed test38 MATCH first accepted key | 6 candidates, solve-stage #6 ACCEPT ortho 16068.3 max|F,G| 98 tie 5.05e-04 Dmin 1360.7 | 3s
+seed test39 MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 16631.0 max|F,G| 102 tie 1.93e-04 Dmin 842.3 | 3s
+seed test40 MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 16230.6 max|F,G| 82 tie 1.32e-05 Dmin 991.6 | 2s
+seed test41 MATCH first accepted key | 2 candidates, solve-stage #2 ACCEPT ortho 16507.6 max|F,G| 102 tie 7.33e-04 Dmin 1152.8 | 3s
+seed test42 MATCH first accepted key | 5 candidates, solve-stage #5 ACCEPT ortho 16711.0 max|F,G| 103 tie 1.92e-04 Dmin 1051.3 | 2s
+seed test43 MATCH at accepted key 2: reference rejected 2 earlier key(s) | 29 candidates, solve-stage #7 RES ortho 16723.0; #10 ACCEPT ortho 16407.8 max|F,G| 85 tie 1.53e-03 Dmin 1283.0; #24 ACCEPT ortho 15745.2 max|F,G| 96 tie 4.33e-04 Dmin 1363.8; #29 ACCEPT ortho 16568.6 max|F,G| 90 tie 6.09e-04 Dmin 1118.4 | 11s
+seed test44 MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 15982.5 max|F,G| 90 tie 2.43e-03 Dmin 1475.7 | 2s
+seed test45 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 45 candidates, solve-stage #5 ACCEPT ortho 16320.2 max|F,G| 98 tie 2.61e-04 Dmin 555.0; #45 ACCEPT ortho 16680.8 max|F,G| 96 tie 6.02e-05 Dmin 578.1 | 6s
+seed test46 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 8 candidates, solve-stage #1 ACCEPT ortho 15633.1 max|F,G| 96 tie 4.88e-03 Dmin 1688.8; #8 ACCEPT ortho 15644.9 max|F,G| 96 tie 5.72e-04 Dmin 602.0 | 7s
+seed test47 MATCH first accepted key | 13 candidates, solve-stage #11 RES ortho 15792.8; #13 ACCEPT ortho 16472.6 max|F,G| 85 tie 2.85e-03 Dmin 949.6 | 3s
+seed test48 MATCH first accepted key | 18 candidates, solve-stage #18 ACCEPT ortho 15976.9 max|F,G| 101 tie 1.41e-04 Dmin 1523.0 | 3s
+seed test49 MATCH first accepted key | 27 candidates, solve-stage #27 ACCEPT ortho 16574.4 max|F,G| 94 tie 3.82e-04 Dmin 1718.4 | 2s
+seed test50 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 42 candidates, solve-stage #8 ACCEPT ortho 15347.9 max|F,G| 104 tie 3.28e-04 Dmin 1064.2; #42 ACCEPT ortho 16478.4 max|F,G| 90 tie 4.16e-04 Dmin 621.2 | 7s
+seed test51 MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 15953.5 max|F,G| 82 tie 6.60e-04 Dmin 1072.6 | 2s
+seed test52 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 7 candidates, solve-stage #2 ACCEPT ortho 16550.6 max|F,G| 84 tie 3.49e-03 Dmin 514.0; #7 ACCEPT ortho 15447.2 max|F,G| 98 tie 1.92e-05 Dmin 1300.9 | 6s
+seed test53 MATCH first accepted key | 22 candidates, solve-stage #22 ACCEPT ortho 16164.1 max|F,G| 96 tie 7.34e-04 Dmin 1229.9 | 3s
+seed test54 MATCH first accepted key | 35 candidates, solve-stage #35 ACCEPT ortho 15205.0 max|F,G| 106 tie 5.39e-04 Dmin 1317.3 | 2s
+seed test55 MATCH first accepted key | 13 candidates, solve-stage #13 ACCEPT ortho 16443.9 max|F,G| 82 tie 7.46e-04 Dmin 882.3 | 2s
+seed test56 MATCH first accepted key | 30 candidates, solve-stage #30 ACCEPT ortho 16646.3 max|F,G| 79 tie 7.84e-04 Dmin 817.4 | 2s
+seed test57 MATCH first accepted key | 29 candidates, solve-stage #29 ACCEPT ortho 16233.3 max|F,G| 100 tie 2.08e-03 Dmin 1010.8 | 2s
+seed test58 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 14 candidates, solve-stage #13 ACCEPT ortho 15921.0 max|F,G| 94 tie 1.92e-04 Dmin 688.1; #14 ACCEPT ortho 16524.5 max|F,G| 97 tie 2.79e-04 Dmin 995.8 | 6s
+seed test59 MATCH first accepted key | 5 candidates, solve-stage #5 ACCEPT ortho 16380.9 max|F,G| 84 tie 3.30e-03 Dmin 808.1 | 2s
+seed test60 MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 15174.9 max|F,G| 115 tie 4.78e-04 Dmin 1447.1 | 3s
+seed test61 MATCH first accepted key | 38 candidates, solve-stage #38 ACCEPT ortho 16650.8 max|F,G| 122 tie 5.88e-04 Dmin 984.2 | 2s
+seed test62 MATCH first accepted key | 3 candidates, solve-stage #3 ACCEPT ortho 15718.6 max|F,G| 103 tie 1.28e-05 Dmin 1086.6 | 4s
+seed test63 MATCH first accepted key | 3 candidates, solve-stage #3 ACCEPT ortho 16662.7 max|F,G| 93 tie 6.49e-04 Dmin 452.6 | 3s
+seed test64 MATCH first accepted key | 3 candidates, solve-stage #3 ACCEPT ortho 16632.5 max|F,G| 90 tie 8.83e-04 Dmin 1214.9 | 2s
+seed test65 MATCH first accepted key | 10 candidates, solve-stage #10 ACCEPT ortho 16252.1 max|F,G| 87 tie 3.81e-04 Dmin 631.3 | 2s
+seed test66 MATCH first accepted key | 6 candidates, solve-stage #6 ACCEPT ortho 15858.9 max|F,G| 90 tie 1.11e-04 Dmin 1341.8 | 2s
+seed test67 MATCH first accepted key | 11 candidates, solve-stage #11 ACCEPT ortho 16312.9 max|F,G| 92 tie 3.57e-04 Dmin 1253.3 | 2s
+seed test68 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 29 candidates, solve-stage #26 ACCEPT ortho 15682.3 max|F,G| 93 tie 3.72e-03 Dmin 1706.0; #29 ACCEPT ortho 16422.8 max|F,G| 88 tie 3.41e-04 Dmin 1162.7 | 5s
+seed test69 MATCH first accepted key | 8 candidates, solve-stage #8 ACCEPT ortho 16639.7 max|F,G| 102 tie 3.31e-04 Dmin 860.1 | 3s
+seed test70 MATCH first accepted key | 3 candidates, solve-stage #3 ACCEPT ortho 16276.6 max|F,G| 81 tie 8.16e-05 Dmin 582.0 | 3s
+seed test71 MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 15809.4 max|F,G| 80 tie 1.37e-03 Dmin 788.5 | 3s
+seed test72 MATCH first accepted key | 4 candidates, solve-stage #4 ACCEPT ortho 16525.9 max|F,G| 101 tie 3.16e-04 Dmin 806.8 | 2s
+seed test73 MATCH first accepted key | 3 candidates, solve-stage #3 ACCEPT ortho 16128.9 max|F,G| 99 tie 2.09e-03 Dmin 1624.1 | 3s
+seed test74 MATCH first accepted key | 21 candidates, solve-stage #21 ACCEPT ortho 16510.6 max|F,G| 88 tie 2.38e-03 Dmin 745.4 | 2s
+seed test75 MATCH first accepted key | 24 candidates, solve-stage #24 ACCEPT ortho 16344.0 max|F,G| 78 tie 3.67e-04 Dmin 1386.0 | 2s
+seed test76 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 16516.9 max|F,G| 83 tie 8.06e-04 Dmin 803.9 | 2s
+seed test77 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 15 candidates, solve-stage #5 ACCEPT ortho 14969.0 max|F,G| 103 tie 2.17e-04 Dmin 1402.9; #15 ACCEPT ortho 14110.6 max|F,G| 87 tie 2.00e-03 Dmin 1102.6 | 7s
+seed test78 MATCH at accepted key 2: reference rejected 2 earlier key(s) | 31 candidates, solve-stage #1 ACCEPT ortho 15676.5 max|F,G| 86 tie 2.01e-04 Dmin 1431.3; #24 ACCEPT ortho 16321.8 max|F,G| 96 tie 8.16e-04 Dmin 596.5; #31 ACCEPT ortho 16411.5 max|F,G| 88 tie 1.15e-03 Dmin 1519.3 | 9s
+seed test79 MATCH first accepted key | 14 candidates, solve-stage #14 ACCEPT ortho 15550.5 max|F,G| 104 tie 1.06e-03 Dmin 1309.6 | 2s
+seed test80 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 23 candidates, solve-stage #8 ACCEPT ortho 16082.3 max|F,G| 96 tie 3.93e-04 Dmin 1147.8; #23 ACCEPT ortho 16577.7 max|F,G| 79 tie 3.86e-04 Dmin 1547.8 | 5s
+seed test81 MATCH first accepted key | 2 candidates, solve-stage #2 ACCEPT ortho 16337.2 max|F,G| 84 tie 5.53e-04 Dmin 990.4 | 3s
+seed test82 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 15263.1 max|F,G| 84 tie 1.78e-03 Dmin 1195.9 | 3s
+seed test83 MATCH first accepted key | 13 candidates, solve-stage #13 ACCEPT ortho 16090.3 max|F,G| 89 tie 4.36e-04 Dmin 1010.7 | 2s
+seed test84 MATCH first accepted key | 6 candidates, solve-stage #6 ACCEPT ortho 16024.4 max|F,G| 91 tie 1.52e-03 Dmin 894.3 | 2s
+seed test85 MATCH first accepted key | 10 candidates, solve-stage #10 ACCEPT ortho 16376.4 max|F,G| 91 tie 3.94e-04 Dmin 1100.2 | 3s
+seed test86 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 38 candidates, solve-stage #5 ACCEPT ortho 15545.9 max|F,G| 99 tie 1.62e-03 Dmin 1402.5; #38 ACCEPT ortho 15004.9 max|F,G| 81 tie 3.65e-04 Dmin 1035.4 | 7s
+seed test87 MATCH at accepted key 1: reference rejected 1 earlier key(s) | 57 candidates, solve-stage #35 ACCEPT ortho 16767.4 max|F,G| 91 tie 1.84e-03 Dmin 331.3; #57 ACCEPT ortho 16547.7 max|F,G| 76 tie 8.54e-04 Dmin 859.3 | 7s
+seed test88 MATCH first accepted key | 6 candidates, solve-stage #6 ACCEPT ortho 16340.9 max|F,G| 105 tie 1.53e-03 Dmin 1555.7 | 2s
+seed test89 MATCH first accepted key | 6 candidates, solve-stage #6 ACCEPT ortho 14848.1 max|F,G| 85 tie 1.60e-03 Dmin 819.5 | 4s
+seed test90 MATCH first accepted key | 27 candidates, solve-stage #27 ACCEPT ortho 15219.5 max|F,G| 80 tie 7.93e-05 Dmin 1510.5 | 4s
+seed test91 MATCH first accepted key | 2 candidates, solve-stage #2 ACCEPT ortho 16694.0 max|F,G| 90 tie 1.62e-03 Dmin 1149.6 | 3s
+seed test92 MATCH first accepted key | 5 candidates, solve-stage #5 ACCEPT ortho 16498.7 max|F,G| 83 tie 3.32e-04 Dmin 1050.2 | 4s
+seed test93 MATCH first accepted key | 11 candidates, solve-stage #11 ACCEPT ortho 16270.4 max|F,G| 82 tie 3.96e-04 Dmin 903.4 | 2s
+seed test94 MATCH first accepted key | 7 candidates, solve-stage #7 ACCEPT ortho 16492.7 max|F,G| 96 tie 2.30e-03 Dmin 679.5 | 4s
+seed test95 MATCH first accepted key | 1 candidates, solve-stage #1 ACCEPT ortho 16430.7 max|F,G| 76 tie 7.33e-04 Dmin 884.2 | 2s
+seed test96 MATCH first accepted key | 11 candidates, solve-stage #11 ACCEPT ortho 16019.5 max|F,G| 101 tie 9.38e-04 Dmin 1634.4 | 2s
+seed test97 MATCH at accepted key 3: reference rejected 3 earlier key(s) | 13 candidates, solve-stage #9 ACCEPT ortho 15921.0 max|F,G| 88 tie 1.02e-03 Dmin 1271.8; #11 ACCEPT ortho 16179.4 max|F,G| 92 tie 3.20e-04 Dmin 571.4; #12 ACCEPT ortho 16354.2 max|F,G| 88 tie 1.24e-03 Dmin 988.2; #13 ACCEPT ortho 16717.2 max|F,G| 92 tie 6.85e-04 Dmin 637.4 | 11s
+seed test98 MATCH at accepted key 2: reference rejected 2 earlier key(s) | 15 candidates, solve-stage #6 ACCEPT ortho 15171.2 max|F,G| 99 tie 2.67e-03 Dmin 1610.6; #8 ACCEPT ortho 15246.8 max|F,G| 101 tie 1.99e-03 Dmin 1184.0; #15 ACCEPT ortho 16743.3 max|F,G| 88 tie 8.54e-04 Dmin 1062.2 | 9s
+seed test99 MATCH first accepted key | 2 candidates, solve-stage #2 ACCEPT ortho 16041.3 max|F,G| 86 tie 1.26e-03 Dmin 1250.4 | 2s
+
+seeds 100: first-key match 80, later-key match 20, tie-flip match 0, no match 0
+candidate stream up to the last key examined, all seeds: INV fail 40, NORM fail 598, ORTHO fail 553, reached the solver 127
+ORTHO decisions (float64 exact value against the threshold) that the reference's fixed-point test must have decided the same way on every matched seed: 680; closest exact value to the threshold: 12.8992
+tie margin of the 100 reference keys (distance of the exact Babai quotient to 1/2): min 1.281e-05, second 1.321e-05, median 7.291e-04
+mathematically accepted keys examined on matched seeds: 125; rejected by the reference: 25
+estimate of Pr[reference rejects | mathematical predicates] = 0.2000; Clopper-Pearson 95% interval [0.1338, 0.2809]
+reference keys examined: 100; of them outside the mathematical predicates or with a non-canonical (F, G): 0 (rule of three: below 0.030 at 95% when 0)
+  reference-rejected: seed test0 candidate #12 ortho 16559.3 sqnorm 16150 max|F,G| 77 tie 4.73e-04 Dmin 1295.4
+  reference-rejected: seed test4 candidate #7 ortho 15763.0 sqnorm 16380 max|F,G| 76 tie 6.34e-04 Dmin 1878.9
+  reference-rejected: seed test7 candidate #1 ortho 15785.1 sqnorm 16348 max|F,G| 92 tie 2.94e-03 Dmin 907.5
+  reference-rejected: seed test15 candidate #5 ortho 16628.5 sqnorm 16796 max|F,G| 106 tie 8.97e-04 Dmin 1120.1
+  reference-rejected: seed test22 candidate #2 ortho 16008.0 sqnorm 16332 max|F,G| 74 tie 1.94e-04 Dmin 1095.6
+  reference-rejected: seed test35 candidate #11 ortho 16643.5 sqnorm 15840 max|F,G| 82 tie 5.42e-03 Dmin 680.4
+  reference-rejected: seed test43 candidate #10 ortho 16407.8 sqnorm 16210 max|F,G| 85 tie 1.53e-03 Dmin 1283.0
+  reference-rejected: seed test43 candidate #24 ortho 15745.2 sqnorm 16142 max|F,G| 96 tie 4.33e-04 Dmin 1363.8
+  reference-rejected: seed test45 candidate #5 ortho 16320.2 sqnorm 16150 max|F,G| 98 tie 2.61e-04 Dmin 555.0
+  reference-rejected: seed test46 candidate #1 ortho 15633.1 sqnorm 16462 max|F,G| 96 tie 4.88e-03 Dmin 1688.8
+  reference-rejected: seed test50 candidate #8 ortho 15347.9 sqnorm 16720 max|F,G| 104 tie 3.28e-04 Dmin 1064.2
+  reference-rejected: seed test52 candidate #2 ortho 16550.6 sqnorm 16264 max|F,G| 84 tie 3.49e-03 Dmin 514.0
+  reference-rejected: seed test58 candidate #13 ortho 15921.0 sqnorm 16686 max|F,G| 94 tie 1.92e-04 Dmin 688.1
+  reference-rejected: seed test68 candidate #26 ortho 15682.3 sqnorm 15950 max|F,G| 93 tie 3.72e-03 Dmin 1706.0
+  reference-rejected: seed test77 candidate #5 ortho 14969.0 sqnorm 16536 max|F,G| 103 tie 2.17e-04 Dmin 1402.9
+  reference-rejected: seed test78 candidate #1 ortho 15676.5 sqnorm 16586 max|F,G| 86 tie 2.01e-04 Dmin 1431.3
+  reference-rejected: seed test78 candidate #24 ortho 16321.8 sqnorm 16580 max|F,G| 96 tie 8.16e-04 Dmin 596.5
+  reference-rejected: seed test80 candidate #8 ortho 16082.3 sqnorm 16286 max|F,G| 96 tie 3.93e-04 Dmin 1147.8
+  reference-rejected: seed test86 candidate #5 ortho 15545.9 sqnorm 16772 max|F,G| 99 tie 1.62e-03 Dmin 1402.5
+  reference-rejected: seed test87 candidate #35 ortho 16767.4 sqnorm 16642 max|F,G| 91 tie 1.84e-03 Dmin 331.3
+  reference-rejected: seed test97 candidate #9 ortho 15921.0 sqnorm 16450 max|F,G| 88 tie 1.02e-03 Dmin 1271.8
+  reference-rejected: seed test97 candidate #11 ortho 16179.4 sqnorm 16698 max|F,G| 92 tie 3.20e-04 Dmin 571.4
+  reference-rejected: seed test97 candidate #12 ortho 16354.2 sqnorm 16414 max|F,G| 88 tie 1.24e-03 Dmin 988.2
+  reference-rejected: seed test98 candidate #6 ortho 15171.2 sqnorm 16646 max|F,G| 99 tie 2.67e-03 Dmin 1610.6
+  reference-rejected: seed test98 candidate #8 ortho 15246.8 sqnorm 16652 max|F,G| 101 tie 1.99e-03 Dmin 1184.0
+# wall time 62 s

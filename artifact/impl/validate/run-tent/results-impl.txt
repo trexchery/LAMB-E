@@ -1,0 +1,98 @@
+# command: python test_lamb.py --seeds 6 --kat 6 --save-run impl/validate/run-tent
+# python 3.12.16; 2026-12-16T11:38:12; code version 278e2022f2cf
+# field P = 186070713419675363980626894819329160794532188335953423432061490990230285623482961654166754143240311046741081507570561427034230626241740801 (456 bits)
+# set LAMB-E/121: kappa 147, 455 usable bits, p 187, layout S2 (k = 89), p_s 3819, flooding 175 and 188 bits; default variant LAMB-E T2, exact public solver, E9-d in the reference back end
+== T0 unit tests
+[PASS] Rules E9 and E9-d in the reference back end: check before every masked opening and every open, check after every open; Beaver openings and coins exempt; negative control (the former batching schedule) gives 3 violations (abb.e9d_violations)
+[PASS] compact and split Newton vs unsplit E_27 on three candidates and D=71
+[PASS] single-product intervals vs two signs at all endpoints
+[PASS] S8x real and full denominators at both ties and adjacent values
+[PASS] psi(m) has order exactly 2m for m = 1 .. 512 (P from abb.py) (v_2(P - 1) = 228)
+[PASS] negacyclic product (NTT over F_P), adjoint, y-shift, minus, lift, public product m = 1, 2, 8, 32, 512
+[PASS] limb interpolation matrix is the inverse of the Vandermonde matrix K = 1, 2, 3, 7, 30
+[PASS] limb products (evaluation at L1 + L2 - 1 points), carry normalisation, folding of the top, sign of the top limb scalars and polynomials up to 7 limbs
+[PASS] split of single field elements into limbs
+[PASS] reduction modulo 2^m on normalised limbs m = 95, 128, 300, 7263
+[PASS] Norm returns 2^s (and 2^(s+43)) with 2^(K-1) <= 2^s X < 2^K K = 5, 128, 129, 300, 7189
+[PASS] public integer times shared multi-limb scalar (local)
+== T3 static checks
+[PASS] lamb.py, limbs.py, ringops.py contain none of debug_reveal, _raw, _val(, _Shared__v, _coins, _checked, _window, _check(, schedule []
+[PASS] each original parameter-table bound equals floor(log2 B) + 1 for its line B of params121.lines(187, 104, 147, 'S2') and fits the field []
+  NORM_CMP_BITS      19   line "||f||^2 + ||g||^2"                            2^  18.17 ->   19; needs 167 of 455
+  TT3_BITS          161   line "trace tower, level 3 (then split into limbs)" 2^ 160.30 ->  161; needs 309 of 455
+  LIMB_CONV_BITS    264   line "one coefficient of a limb convolution"        2^ 263.00 ->  264; needs 412 of 455
+  RJ_BITS           188   line "r_j, split off its top limb"                  2^ 187.00 ->  188; needs 336 of 455
+  ERLO_BITS         281   line "E_j r_0, truncated by k"                      2^ 280.87 ->  281; needs 429 of 455
+  ERHI_BITS         281   line "E_j r_top + carry, truncated by p - k"        2^ 280.87 ->  281; needs 429 of 455
+  EY_BITS           307   line "E Y"                                          2^ 306.88 ->  307; needs 455 of 455
+  EYDX_BITS         214   line "E (Y - D x1)"                                 2^ 213.90 ->  214; needs 362 of 455
+  GAMMA_CMP_BITS     27   line "gamma"                                        2^  26.00 ->   27; needs 175 of 455
+  NUM1_BITS         166   line "numerator, pass 1"                            2^ 165.59 ->  166; needs 314 of 455
+  ENUM1_BITS        293   line "E num', pass 1"                               2^ 292.45 ->  293; needs 441 of 455
+  ENUM2_BITS        272   line "E num, pass 2"                                2^ 271.78 ->  272; needs 420 of 455
+  ENUM3_BITS        213   line "E num, pass 3 and final"                      2^ 212.90 ->  213; needs 361 of 455
+  RANGE_CMP_BITS     13   line "F, G before RANGE"                            2^  12.02 ->   13; needs 161 of 455
+  NT_SPLIT_BITS     289   line "S11 norm tower, level 5 (then split)"         2^ 288.61 ->  289; needs 437 of 455
+  Newton: two integral, twenty split and four direct steps after local E_1
+  real S8x: tail {3: 3493, 4: 3392, 5: 3188, 6: 2775}, carry 301, sign 141
+== T6 sampler realisation (exact enumeration of the 2^16 draws)
+  even mass of T: 32768 / 65536
+  T | even by a 15-bit comparison table [26318, 14894, 6968, 2654, 816, 202, 40, 6] and a sign bit: law EQUALS the reference's T conditioned on even (selected when the other coefficients' parity is 1)
+  T | odd by a 15-bit comparison table [20254, 10444, 4416, 1512, 414, 90, 16, 2] and a sign bit: law EQUALS the reference's T conditioned on odd (selected when the other coefficients' parity is 0)
+[PASS] T6
+== T1 LAMB-E end to end against exact mathematics, seeds b'falcon-dkg-impl-<i>', coins Random('impl-<i>')
+[PASS] seed 0: output = attempt 1 (first parent-law key: attempt 1), S8x on attempts [1], 2 masks, scalar masks 6, log2 X 37.6, public events [], 5691 MAC checks (5651 E9-d), 4545 layers, 50 s
+[PASS] seed 1: output = attempt 18 (first parent-law key: attempt 18), S8x on attempts [18], 4 masks, scalar masks 6, log2 X 37.5, public events [], 7969 MAC checks (7844 E9-d), 5478 layers, 50 s
+[PASS] seed 2: output = attempt 10 (first parent-law key: attempt 10), S8x on attempts [10], 4 masks, scalar masks 6, log2 X 37.7, public events [], 6399 MAC checks (6313 E9-d), 4842 layers, 50 s
+[PASS] seed 3: output = attempt 2 (first parent-law key: attempt 2), S8x on attempts [2], 4 masks, scalar masks 6, log2 X 37.6, public events [], 5713 MAC checks (5665 E9-d), 4559 layers, 50 s
+[PASS] seed 4: output = attempt 13 (first parent-law key: attempt 13), S8x on attempts [13], 3 masks, scalar masks 6, log2 X 37.6, public events [], 7014 MAC checks (6919 E9-d), 5085 layers, 50 s
+[PASS] seed 5: output = attempt 7 (first parent-law key: attempt 7), S8x on attempts [7], 3 masks, scalar masks 6, log2 X 37.6, public events [], 6657 MAC checks (6584 E9-d), 4941 layers, 50 s
+== T2 reference test vectors under LAMB-E (seeds whose reference key is the stream's first accepted key, E7)
+[PASS] test1: 03056bc154032e31 = KAT, 4 attempts, S8x on attempts [3], public events [], 49 s
+[PASS] test2: 8247d57762a812b8 = KAT, 19 attempts, S8x on attempts [18], public events [], 50 s
+[PASS] test3: 625beff1e2aeb8a3 = KAT, 1 attempts, S8x on attempts [0], public events [], 50 s
+[PASS] test5: 4f16c4d73ace4b06 = KAT, 23 attempts, S8x on attempts [22], public events [], 50 s
+[PASS] test6: cc9641cd07bd5bca = KAT, 12 attempts, S8x on attempts [11], public events [], 51 s
+[PASS] test8: 65c5b37b4ab90000 = KAT, 27 attempts, S8x on attempts [26], public events [], 50 s
+== T4 S8x at work (seed b'falcon-dkg-impl-t4e-0' for LAMB-E with a moved pair, 64 non-zero entries of k; seed b'falcon-dkg-impl-0' for LAMB-X with m_T = 2^-3)
+[PASS] LAMB-E, moved pair: output canonical and all T1 checks; S8x on attempts [16], moved [64] coefficients, H2's max |c~| / 2^p [0.498533]; 46 s
+  S8x per run (1 runs): 37064 multiplications, 16936 truncations, 1024 comparisons, 2349056 AND-equivalents
+[PASS] LAMB-X, m_T = 2^-3: output canonical and all T1 checks; S8x on attempts [1]; 19 s
+  S8x per run (1 runs): 87196 multiplications, 142452 truncations, 1024 comparisons, 18265600 AND-equivalents
+== T5 hooks under LAMB-E (H1: [D_0 >= 16300]; H2: [F_0 >= 0]; both in one run, seed b'lamb-hooks-reject-1')
+[PASS] H1 opened 3 times (1 zeros), H2 opened 2 times (1 zeros), 12 attempts; problems []
+== T7 operation counts (T1 keys)
+per occurrence of a stage (sum over the 6 T1 keys / number of occurrences); 'formula' gives the data-independent (mult / trunc / cmp) of the code at the set
+  stage            occ.      mult     trunc      cmp     AND-eq   masked  rnd bits  rnd-int b  opened  checks  layers   formula
+  S1                110         0         0        0     130815      512      8208          0       0       1       1   -
+  S2                 57       512         0     1362      19064      681         0      99132     512       8       1   -
+  S3                 53      1024         0        1         19        1         0          0       1       3       2   1024 / 0 / 1 PASS
+  S4 ORTHO           28      4076       928        1     118864      929         0          0       1     293     120   4076 / 928 / 1 PASS
+  S4 reciprocal       6     36864     32768        0    3209216    32768         0          0       0      64      64   36864 / 32768 / 0 PASS
+  S5                 20      6656      2048      513     410634     2561         0     120320     487       7       6   6656 / 2048 / 513 PASS
+  S7                  6         0         0        0          0        0         0          0       0       0       0   -
+  S8                  6      8704      2048        0     287232     2048         0          0       0       4       4   8704 / 2048 / 0 PASS
+  S8x                 6     35528     16936     1024    2349056    17960         0          0       0     127     122   35528 / 16936 / 1024 PASS
+  S9                  6      1024         0     1025      26635     1025         0          0       1       4       3   1024 / 0 / 1025 PASS
+  S11                 6      4986      2820        0     375338     2877         0          0       0    2628    2373   -
+  S11 mask           36      1050       626        1      80098      627         0      18125      30     373     286   1050 / 626 / 1 PASS
+  S12                 6       512         0        0          0        0         0      96256     512       2       1   512 / 0 / 0 PASS
+per key (average over the 6 T1 keys; these keys' own numbers of attempts and masks), beside the historical pre-optimisation estimate of results-params121.txt (expected per key; impl/validate/lambe121_counts.py puts the measured counts in the same occurrence model)
+  triples                149035   estimate 206841
+  truncations             69485   estimate 206344
+  comparisons             16715   estimate 22435
+  and_equiv            11231095   estimate -
+  masked_openings         89176   estimate 232496
+  rand_bits              150480   estimate -
+  rand_int_bits         1547827   estimate -
+  opened                   7195   estimate -
+  checks                   6574   estimate -
+  layers                   4908   estimate -
+  rounds_const             9936   estimate -
+  rounds_log              39010   estimate -
+  attempts per key 9.50, attempts reaching S8 per key 1.00, ring mask draws per key 3.33, scalar masks per key 6.00, wall time per key 50 s
+  MAC checks per key by reason (in the order the commands are issued): E9 before open 34, E9 release 44, E9-d 6496
+S8x per run (6 runs): 35528 multiplications, 16936 truncations, 1024 comparisons, 2349056 AND-equivalents, rounds 240 / 972, 17960 masked openings, 127 MAC checks, 122 layers; E13: 87 196 multiplications, 87 704 limb normalisations, 1 024 comparisons of 57-limb integers, 18.7 M AND-equivalents
+[PASS] T7 data-independent counts per occurrence equal their formulas or regression counts (S4 ORTHO)
+=== overall: ALL RUN TESTS PASS ===
+# wall time 204 s

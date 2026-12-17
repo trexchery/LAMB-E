@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,booktabs,longtable,multicol}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksopen,bookmarksnumbered,bookmarksdepth=1]{hyperref}
+
+\input{authors.tex}
+\newcommand{\PaperTitle}{Exact Dealerless NTRU Trapdoor Sampling with Statistical Simulation}
+\hypersetup{
+  pdftitle={\PaperTitle},
+  pdfauthor={\PreprintAuthor},
+  pdfsubject={LAMB-E v1.1 research preprint},
+  pdfkeywords={NTRU, dealerless key generation, Falcon, statistical simulation, authenticated arithmetic}
+}
+
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\tolerance=2200
+\setlength{\LTpre}{8pt plus 2pt}
+\setlength{\LTpost}{8pt plus 2pt}
+\setlength{\tabcolsep}{4pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    \vspace*{4mm}
+    {\LARGE\bfseries Exact Dealerless NTRU Trapdoor\\[2pt]
+       Sampling with Statistical Simulation\par}
+    \vspace{12pt}
+    {\large \PreprintAuthor\par}
+    {\small \PreprintAffiliation\par}
+    \vspace{8pt}
+    {\small LAMB-E v1.1 \enspace\textperiodcentered\enspace
+      \PreprintDate\par}
+  \end{center}
+  \vspace{3pt}%
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex plus -.8ex minus -.2ex}{1.25ex plus .2ex}%
+  {\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex plus -.6ex minus -.2ex}{.85ex plus .2ex}%
+  {\normalfont\large\bfseries}}
+\def\ps@preprint{%
+  \let\@oddhead\@empty
+  \def\@oddfoot{\normalfont\small
+    \hyperref[toc]{Contents}\hfill\thepage\hfill
+    \hyperref[result-index]{Index of results}}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\renewcommand{\@biblabel}[1]{[#1]}
+\newcommand{\ReadPreprintContents}{%
+  \renewcommand{\@pnumwidth}{2.3em}%
+  \renewcommand{\@tocrmarg}{2.9em}%
+  \renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.2em}}%
+  \@starttoc{toc}}
+\makeatother
+\pagestyle{preprint}
+
+\newcommand{\IndexHeading}[2]{%
+  \section*{#1}\label{#2}\addcontentsline{toc}{section}{#1}}
+\newcommand{\PreprintContents}{%
+  \clearpage\pdfbookmark[1]{Contents}{preprint.contents}%
+  \section*{Contents}\label{toc}%
+  {\setcounter{tocdepth}{1}\setlength{\columnsep}{20pt}\begin{multicols}{2}%
+  \begingroup\small\ReadPreprintContents\endgroup
+  \end{multicols}}%
+}
+\newcommand{\TechnicalAppendices}{%
+  \clearpage\appendix
+  \section*{Technical appendices}%
+  \addcontentsline{toc}{section}{Technical appendices}}
+\newcommand{\AppendixHeading}[2]{%
+  \section*{#1\enspace #2}\label{app:#1}%
+  \addcontentsline{toc}{section}{\protect\numberline{#1}#2}}
+\newcommand{\ResultAnchor}[1]{\phantomsection\label{#1}}
+\newenvironment{PaperResult}[2]{%
+  \par\addvspace{8pt plus 2pt}\noindent
+  \ResultAnchor{#1}\textbf{#2.}\nobreak\enspace\ignorespaces
+}{\par\addvspace{6pt plus 2pt}}
+\newenvironment{ResultIndex}{%
+  \small\setlength{\LTpre}{0pt}%
+  \begin{longtable}{@{}p{.20\linewidth}p{.70\linewidth}r@{}}%
+    \toprule\textbf{Result}&\textbf{Statement}&\textbf{Page}\\\midrule
+    \endhead\bottomrule\endlastfoot
+}{\end{longtable}}
+\newcommand{\ResultIndexEntry}[3]{%
+  \hyperref[#1]{\textbf{#2}} & \hyperref[#1]{#3} & \pageref{#1}\\}
+\newlength{\PaperColumnSpace}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1\PaperColumnSpace}}
+\newenvironment{PaperTable}[2]{%
+  \small\setlength{\PaperColumnSpace}{\dimexpr\linewidth-2\tabcolsep*#2+2\tabcolsep\relax}%
+  \renewcommand{\arraystretch}{1.17}\begin{longtable}{#1}%
+}{\end{longtable}}
+\newenvironment{CodeBlock}{%
+  \par\addvspace{4pt}\noindent
+  \begin{minipage}{\linewidth}\raggedright\small\ttfamily
+}{\end{minipage}\par\addvspace{4pt}}
+\newsavebox{\PaperEquation}
+\newcommand{\PaperDisplay}[1]{%
+  \sbox{\PaperEquation}{\(\displaystyle #1\)}%
+  \ifdim\wd\PaperEquation>\linewidth
+    \typeout{LAMB-E wide display at line \the\inputlineno: \the\wd\PaperEquation}%
+    \[\resizebox{\linewidth}{!}{\usebox{\PaperEquation}}\]%
+  \else
+    \[\usebox{\PaperEquation}\]%
+  \fi
+}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+LAMB-E (Lattice Adjoint Masked Bézout) generates degree-512 NTRU trapdoors for a specified finite
+Falcon-type law using an ideal authenticated arithmetic service. The
+parties solve a masked Bézout equation in public and privately correct
+the solution, including rounding ties. At a fixed rounding threshold,
+disclosure is governed by a residue modulo a secret Gram ideal.
+Convolving two half-width masks squares the pointwise error bound.
+With the exact public solver, a straight-line simulator has statistical
+error below \(2^{-140.47}\) across 64 interleaved sessions sharing 16
+reservations, against a static coalition of all but one party that can
+abort after seeing the public key. This bound needs no quantitative
+acceptance estimate. A computer-assisted three-test bound sharpens
+the error to \(2^{-141.35}\) for discard and \(2^{-141.36}\) for recovery.
+Bounded private recovery samples the specified law exactly conditional
+on delivery in one uninterrupted honest session. Under the stated
+numerical assumptions, five-test acceptance lies between 0.06401 and
+0.09912 and honest delivery with recovery exceeds 0.98694. Realising
+the authenticated service over a network remains open.
+\end{abstract}
+
+\input{body.tex}
+\clearpage
+\input{references.tex}
+\input{appendices.tex}
+\input{results.tex}
+
+\end{document}
