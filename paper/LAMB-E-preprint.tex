@@ -123,23 +123,25 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-LAMB-E (Lattice Adjoint Masked Bézout) generates degree-512 NTRU trapdoors for a specified finite
-Falcon-type law using an ideal authenticated arithmetic service. The
-parties solve a masked Bézout equation in public and privately correct
-the solution, including rounding ties. At a fixed rounding threshold,
-disclosure is governed by a residue modulo a secret Gram ideal.
-Convolving two half-width masks squares the pointwise error bound.
-With the exact public solver, a straight-line simulator has statistical
-error below \(2^{-140.47}\) across 64 interleaved sessions sharing 16
-reservations, against a static coalition of all but one party that can
-abort after seeing the public key. This bound needs no quantitative
-acceptance estimate. A computer-assisted three-test bound sharpens
-the error to \(2^{-141.35}\) for discard and \(2^{-141.36}\) for recovery.
-Bounded private recovery samples the specified law exactly conditional
-on delivery in one uninterrupted honest session. Under the stated
-numerical assumptions, five-test acceptance lies between 0.06401 and
-0.09912 and honest delivery with recovery exceeds 0.98694. Realising
-the authenticated service over a network remains open.
+We prove that parties can sample NTRU trapdoors exactly without a dealer
+in an ideal authenticated arithmetic hybrid. Given an accepted pair
+\((f,g)\), LAMB-E computes its unique canonical completion \((F,G)\) satisfying
+\(fG-gF=12289\) in \(\mathbb{Z}[X]/(X^{512}+1)\).
+The parties solve a masked Bézout equation in public and correct the
+solution in private. If the public search fails, bounded private recovery
+retains the same pair. Conditional on delivery in one uninterrupted honest
+session, the resulting key has exactly the prescribed finite Falcon-type law.
+
+With the exact public solver, we prove a statistical simulation error below
+\(2^{-140.47}\) across 64 interleaved sessions sharing 16 reservations.
+This holds even if a static coalition of all but one party can abort after
+seeing the public key. The proof requires no estimate of the acceptance
+probability. A computer-assisted bound sharpens the error to \(2^{-141.35}\)
+for discard and \(2^{-141.36}\) for recovery. Under the stated numerical
+assumptions, fewer than 16 independent proposals suffice on average to pass
+all five tests. We verify canonical completion and the finite-field
+correction in Lean under the stated arithmetic assumptions.
+Realising the authenticated service over a network remains open.
 \end{abstract}
 
 \input{body.tex}

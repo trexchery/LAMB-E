@@ -1,3 +1,5 @@
+**Editorial update on main.** Only the abstract changed in the manuscript. The rebuilt 293-page PDF passed the link, index and page-boundary audit. Its SHA-256 is 2d3c242f1099b2fe083ba3e84ecf1d0c0b2ca809fc7c2f6086402a4c3074c14a. The checks below describe the original v1.1 tag.
+
 # Public release verification
 
 The public LaTeX edition is derived from the frozen LAMB-E v1.1 research release. The anonymous LaTeX derivative passed an independent fidelity audit of 107 indexed results, 57 references, 41 appendices, and 10,656 original mathematical spans. Its 293-page PDF reproduced byte for byte from the source ZIP; six underfull line-spacing diagnostics remained.
